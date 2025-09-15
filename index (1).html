@@ -1,0 +1,3665 @@
+                          <!DOCTYPE html>
+<html lang="or">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ଭକ୍ତି ସଙ୍ଗୀତ - Christian Songbook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Odia&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Noto Sans Odia', Arial, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0d1b3e, #1a2980);
+            color: white;
+            min-height: 100vh;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .screen {
+            display: none;
+            height: 100%;
+            opacity: 1;
+        }
+        
+        .screen.active {
+            display: block;
+        }
+        
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+            border-radius: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            height: 90vh;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .app-header {
+            background: linear-gradient(90deg, #1a2980, #2c3ecc);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        .nav-icon {
+            font-size: 22px;
+            color: white;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+        .nav-icon:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+        .app-title {
+            font-size: 20px;
+            font-weight: 700;
+            text-align: center;
+            flex-grow: 1;
+            margin: 0 15px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+        }
+        .content {
+            padding: 20px;
+            overflow-y: auto;
+            height: calc(100% - 120px);
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255,255,255,0.2) transparent;
+        }
+        .content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .content::-webkit-scrollbar-thumb {
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 3px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 24px;
+            margin: 10px 0 25px;
+            padding: 15px;
+            background: linear-gradient(90deg, #8E44AD, #3498DB);
+            border-radius: 15px;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .grid-button {
+            background: white;
+            border: none;
+            border-radius: 12px;
+            aspect-ratio: 1/1;
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #1a2980;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .grid-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+        .grid-button:active {
+            transform: scale(0.95);
+        }
+        .language-buttons {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        /* Updated Button Styles with Neon Slide Effect */
+        .lang-btn, .menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 15px;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            border: none;
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .lang-btn::before, .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.4), 
+                transparent);
+            transition: all 0.6s ease;
+            z-index: -1;
+        }
+        
+        .lang-btn:hover::before, .menu-item:hover::before {
+            left: 100%;
+        }
+        
+        .lang-btn:hover, .menu-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.3);
+        }
+        
+        .lang-btn:active, .menu-item:active {
+            transform: translateY(1px);
+        }
+        
+        /* Neon Glow Effect on Hover */
+        .lang-btn:hover, .menu-item:hover {
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 
+                        0 0 20px rgba(255, 255, 255, 0.6), 
+                        0 0 30px rgba(255, 255, 255, 0.4);
+        }
+        
+        /* Specific Button Colors */
+        .odia { 
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.4);
+        }
+        .hindi { 
+            background: linear-gradient(45deg, #e84393, #fd79a8);
+            box-shadow: 0 4px 15px rgba(232, 67, 147, 0.4);
+        }
+        .english { 
+            background: linear-gradient(45deg, #e67e22, #d35400);
+            box-shadow: 0 4px 15px rgba(230, 126, 34, 0.4);
+        }
+        .worship { 
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+        }
+        .sankirtan { 
+            background: linear-gradient(45deg, #9b59b6, #8e44ad);
+            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.4);
+        }
+        .jjc-home { 
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            box-shadow: 0 4px 15px rgba(39, 174, 96, 0.4);
+        }
+        .all-songs { 
+            background: linear-gradient(45deg, #9b59b6, #3498db);
+            box-shadow: 0 4px 15px rgba(155, 89, 182, 0.4);
+        }
+        
+        .song-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 15px;
+        }
+        .song-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .song-item:hover {
+            transform: translateX(5px);
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .song-item i {
+            margin-right: 12px;
+            color: #FFD700;
+        }
+        .song-number {
+            margin-right: 12px;
+            font-weight: bold;
+            color: #FFD700;
+            min-width: 25px;
+        }
+        .lyrics-container {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            max-height: 60vh;
+            overflow-y: auto;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        .song-lyrics {
+            white-space: pre-wrap;
+            font-size: 18px;
+            line-height: 1.8;
+            text-align: center;
+            padding: 20px 0;
+        }
+        .song-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .action-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 10px;
+            padding: 10px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+        .song-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 2;
+            background: linear-gradient(135deg, #0d1b3e, #1a2980);
+            padding: 10px 0;
+            border-radius: 10px;
+        }
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 15px;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        .nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .app-footer {
+            padding: 15px;
+            text-align: center;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            position: sticky;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        .footer-scroll-text {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: scrollText 15s linear infinite;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100%;
+            background: linear-gradient(180deg, #1a2980, #26d0ce);
+            z-index: 100;
+            padding: 20px;
+            transition: left 0.4s ease;
+            overflow-y: auto;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.3);
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .menu-item {
+            padding: 15px 10px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.05);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .menu-icon {
+            margin-right: 15px;
+            width: 30px;
+            text-align: center;
+            color: #FFD700;
+            font-size: 20px;
+            transition: transform 0.3s ease;
+        }
+        .menu-item:hover .menu-icon {
+            transform: scale(1.2);
+        }
+        .sidebar-back-btn {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            margin-bottom: 20px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            font-weight: bold;
+            border: none;
+            width: 100%;
+        }
+        .sidebar-back-btn:hover {
+            background: rgba(0, 0, 0, 0.3);
+            transform: translateX(-3px);
+        }
+        .sidebar-back-btn i {
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        .sidebar-back-btn:hover i {
+            transform: translateX(-3px);
+        }
+        .bible-verse {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            font-style: italic;
+            margin-bottom: 20px;
+            text-align: center;
+            line-height: 1.6;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .verse-ref {
+            display: block;
+            font-style: normal;
+            font-weight: bold;
+            margin-top: 5px;
+            color: #FFD700;
+        }
+        .loading-spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin: 40px auto;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes scrollText {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .no-songs {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        .bookmark-icon {
+            color: #FFD700;
+            font-size: 20px;
+        }
+        .privacy-policy {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .thankfulness {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 12px;
+            margin-top: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+        /* Admin Panel Styles */
+        .admin-panel {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        .admin-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-group label {
+            font-weight: 600;
+        }
+        .form-control {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+        .form-control:focus {
+            outline: 2px solid #3498db;
+        }
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .admin-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .admin-btn {
+            padding: 10px 15px;
+            border-radius: 8px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+        .btn-secondary {
+            background: #95a5a6;
+            color: white;
+        }
+        .admin-btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+        .admin-song-list {
+            margin-top: 20px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .admin-song-item {
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .admin-song-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        .admin-song-item.active {
+            background: #3498db;
+        }
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+        /* Recently Added Songs Section */
+        .recent-songs-title {
+            padding: 15px 10px;
+            font-weight: bold;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .recent-songs-title .menu-icon {
+            margin-right: 10px;
+        }
+        .recent-song-item {
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .recent-song-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .recent-song-category {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 3px;
+        }
+        /* Share button styles */
+        .share-btn {
+            background: linear-gradient(45deg, #4CAF50, #2E7D32);
+        }
+        
+        /* RGB Text Animation for Song Titles */
+        .rgb-text {
+            animation: rgbText 5s linear infinite;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            background-image: linear-gradient(to right, 
+                red, orange, yellow, green, blue, indigo, violet, red);
+            background-size: 200% 100%;
+        }
+        
+        @keyframes rgbText {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+        
+        /* New styles for Support and Notice screens */
+        .support-container {
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .qr-code-container {
+            margin: 20px auto;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            max-width: 250px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .qr-code-img {
+            width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        
+        .notice-container {
+            padding: 15px;
+        }
+        
+        .notice-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .notice-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+        
+        .notice-date {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+        }
+        
+        .notice-content {
+            line-height: 1.6;
+        }
+        
+        .notice-link {
+            display: inline-block;
+            margin-top: 10px;
+            color: #3498db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .notice-link:hover {
+            color: #2980b9;
+            text-decoration: underline;
+        }
+        
+        .notice-actions {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .small-btn {
+            padding: 5px 8px;
+            font-size: 12px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .notice-image {
+            width: 100%;
+            max-height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        /* Admin notice image preview */
+        .notice-image-preview {
+            max-width: 100%;
+            max-height: 150px;
+            object-fit: contain;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+        }
+        
+        .privacy-form {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        /* New styles for search functionality */
+        .search-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            align-items: center;
+        }
+        
+        .search-input {
+            flex: 1;
+            padding: 12px 15px;
+            border-radius: 25px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+        
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .search-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            border-radius: 50%;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: white;
+            font-size: 18px;
+            transition: all 0.3s;
+        }
+        
+        .search-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+        
+        .search-results-info {
+            text-align: center;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Devotion styles */
+        .devotion-container {
+            padding: 15px;
+        }
+        
+        .devotion-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .devotion-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #FFD700;
+        }
+        
+        .devotion-date {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+        }
+        
+        .devotion-content {
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .devotion-verse {
+            font-style: italic;
+            margin: 10px 0;
+            padding-left: 15px;
+            border-left: 3px solid #3498db;
+        }
+        
+        /* Social Media styles */
+        .social-media-container {
+            padding: 15px;
+        }
+        
+        .social-media-item {
+            display: flex;
+            align-items: center;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-media-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+        
+        .social-details {
+            flex: 1;
+        }
+        
+        .social-name {
+            font-weight: 600;
+        }
+        
+        .social-link {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            word-break: break-all;
+        }
+        
+        /* Home button animation */
+        .home-btn {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .home-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <button class="sidebar-back-btn" id="sidebarBackBtn">
+                <i>←</i> Back
+            </button>
+            
+            <div class="menu-item" data-screen="home">
+                <div class="menu-icon">🏠</div>
+                <div>ହୋମ</div>
+            </div>
+            <div class="menu-item" data-screen="all-songs">
+                <div class="menu-icon">🎵</div>
+                <div>ସମସ୍ତ ଗୀତ</div>
+            </div>
+            <div class="menu-item" data-category="odia">
+                <div class="menu-icon">ଓ</div>
+                <div>ଓଡ଼ିଆ ଗୀତ</div>
+            </div>
+            <div class="menu-item" data-category="hindi">
+                <div class="menu-icon">ह</div>
+                <div>ହିନ୍ଦୀ ଗୀତ</div>
+            </div>
+            <div class="menu-item" data-category="english">
+                <div class="menu-icon">A</div>
+                <div>English Songs</div>
+            </div>
+            <div class="menu-item" data-category="worship">
+                <div class="menu-icon">🙏</div>
+                <div>ପ୍ରାର୍ଥନା ଗୀତ</div>
+            </div>
+            <div class="menu-item" data-category="sankirtan">
+                <div class="menu-icon">🥁</div>
+                <div>ସଂକୀର୍ତ୍ତନ</div>
+            </div>
+            <div class="menu-item" data-category="jjc">
+                <div class="menu-icon">⛪</div>
+                <div>J. J. C. HOME</div>
+            </div>
+            
+            <!-- New Support Us Menu Item -->
+            <div class="menu-item" data-screen="support">
+                <div class="menu-icon">❤️</div>
+                <div>Support Us</div>
+            </div>
+            
+            <!-- New Notice Menu Item -->
+            <div class="menu-item" data-screen="notice">
+                <div class="menu-icon">📢</div>
+                <div>Notice</div>
+            </div>
+            
+            <!-- New Devotion Menu Item -->
+            <div class="menu-item" data-screen="devotion">
+                <div class="menu-icon">📖</div>
+                <div>Today's Devotion</div>
+            </div>
+            
+            <!-- New Social Media Menu Item -->
+            <div class="menu-item" data-screen="social-media">
+                <div class="menu-icon">🌐</div>
+                <div>Our Social Media</div>
+            </div>
+            
+            <!-- Recently Added Songs Section -->
+            <div class="recent-songs-title">
+                <div class="menu-icon">🆕</div>
+                <div>Recently Added</div>
+            </div>
+            <div id="recentSongsContainer">
+                <!-- Recent songs will be loaded here -->
+            </div>
+            
+            <div class="menu-item" data-screen="privacy">
+                <div class="menu-icon">🔒</div>
+                <div>ଗୋପନୀୟତା ନୀତି</div>
+            </div>
+            <div class="menu-item" data-screen="admin">
+                <div class="menu-icon">🔧</div>
+                <div>Admin Panel</div>
+            </div>
+            <div class="thankfulness">
+                ପ୍ରଭୁ  ଯୀଶୁ ଙ୍କୁ ଅଶେଷ ଧନ୍ୟବାଦ ଦେବା ସହିତ ପ୍ରତ୍ୟକଙ୍କୁ ମୋର ଭକ୍ତିପୂର୍ଣ୍ଣ ନମସ୍କାର ସହ ଅବଗତ କରାଇଦିଏ କି ଯେ' ଅନେକ ଙ୍କୁ ସଙ୍ଗୀତ ର ଲେଖା କୁ ସମସ୍ତଙ୍କ ପାଖରେ ପହଞ୍ଚାଇବା ନିମନ୍ତେ ଏହି ପ୍ରୟାସ, ସଦାପ୍ରଭୁଙ୍କ ଗୌରବ ଉଦ୍ଦେଶ୍ୟେ, ଅନେକ ହୃଦୟ ସ୍ପର୍ଶୀ ଏବଂ ଯେଉଁ ଗୀତ ସମୂହ ଗାଇବା ଦ୍ଵାରା ଈଶ୍ଵରଙ୍କ ଉପସ୍ଥିତିକୁ ଅନୁଭବ କରିହୁଏ, ଏହିପରି ସ୍ଵଅନୁଭୂତିରୁ ଅନେକ ଓଡ଼ିଆ, ହିନ୍ଦୀ ଓ ଇଂରାଜୀ ଏବଂ ନୂଆ ଗୀତ ସମୂହରୁ ଏହି ''ଭକ୍ତି ସଙ୍ଗୀତ'' ଗୀତ ପୁସ୍ତିକା ପ୍ରସ୍ତୁତ କରାଯାଇ ଅଛି ।ପ୍ରଭୁଙ୍କ ଦୟା ହେଲେ ପୁନର୍ବାର ସମୟାନୁକ୍ରମେ ଏଭଳି ପୁରାତନ ଓ ନୂତନ ଆଧ୍ୟାତ୍ମିକ ଗୀତ ସମୂହ ଏଥିରେ ଯୋଗ କରାଯାଉଥିବ । ଅତଏବ, ପ୍ରତ୍ୟକଙ୍କୁ ଅନୁରୋଧ କରେ ପ୍ରଭୁଙ୍କ ପ୍ରଶଂସାର୍ଥେ ବ୍ୟକ୍ତିଗତ, ପାରିବାରିକ, ସାମୁହିକ, ଓ ମାଣ୍ଡଳିକ ଉପାସନାରେ ଯେପରି ଅନ୍ୟାନ୍ୟ ଆଧ୍ୟାତ୍ମିକ ଗୀତଗାଇ ଗାନ ସେବା କରନ୍ତି, ଅନୁରୂପେ ଏହି "ଭକ୍ତି ସଙ୍ଗୀତ" କୁ ମଧ୍ୟ ବ୍ୟବହାର କରି ପ୍ରଭୁଙ୍କର ଆରାଧନା କରିବା ସହିତ ପ୍ରଭୁଙ୍କ ଆଶୀର୍ବାଦର ଅଂଶି ହେଅନ୍ତୁ। ଏବଂ ଆପଣମାନେ ଚାହୁଁ ଥିବା ଗୀତ ଏଥିରେ ନ ଥିଲେ 8260026169 ରେ ନ ଥିବା ଗୀତ କୁ WhatsApp କରନ୍ତୁ, ନିଶ୍ଚୟ ସେହି ଗୀତ ସମୂହ ଯୋଗ କରାଯିବ । ପ୍ରଭୁ ସମସ୍ତଙ୍କୁ ଆଶୀର୍ବାଦ କରନ୍ତୁ ଧନ୍ୟବାଦ । ଆପଣମାନଙ୍କ ନିତ୍ୟ ପ୍ରାର୍ଥନାର ଭିକ୍ଷାରେ.........
+ମହାନ ପରମେଶ୍ଵଙ୍କର ଆପଣଙ୍କର ସାନ ଭାଇ, ପ୍ରଫୁଲ୍ଲ  ରଇତ ଯେ. ଯେ. ହୋମ୍, ( JEHOVAH JIREH CHILDREN'S HOME) କଟକ, 753008, ଓଡିଶା ଫୋନ: +918260026169, 8895819629
+            </div>
+        </div>
+
+        <!-- Home Screen -->
+        <div id="homeScreen" class="screen active">
+            <div class="app-header">
+                <div class="nav-icon" id="menuBtn">☰</div>
+                <div class="app-title">ଭକ୍ତି ସଙ୍ଗୀତ</div>
+                <div class="nav-icon" id="bookmarkBtnIcon">🔖</div>
+            </div>
+            
+            <div class="content">
+                <div class="bible-verse" id="dailyVerse">
+                    "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life."
+                    <span class="verse-ref">John 3:16</span>
+                </div>
+                
+                <div class="language-buttons">
+                    <button class="lang-btn all-songs home-btn" data-screen="all-songs">ସମସ୍ତ ଗୀତ</button>
+                    <button class="lang-btn odia home-btn" data-category="odia">ଓଡ଼ିଆ ଗୀତ</button>
+                    <button class="lang-btn hindi home-btn" data-category="hindi">ହିନ୍ଦୀ ଗୀତ</button>
+                    <button class="lang-btn english home-btn" data-category="english">ENGLISH SONGS</button>
+                    <button class="lang-btn worship home-btn" data-category="worship">ପ୍ରାର୍ଥନା ଗୀତ</button>
+                    <button class="lang-btn sankirtan home-btn" data-category="sankirtan">ସଂକୀର୍ତ୍ତନ</button>
+                    <button class="lang-btn jjc-home home-btn" data-category="jjc">J. J. C. HOME</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- All Songs Screen -->
+        <div id="allSongsScreen" class="screen">
+            <div class="app-header">
+                <div class="nav-icon" id="backFromAllSongsBtn">←</div>
+                <div class="app-title rgb-text">ସମସ୍ତ ଗୀତ</div>
+                <div class="nav-icon" id="searchBtn">🔍</div>
+            </div>
+            
+            <div class="content">
+                <div class="search-container" id="searchContainer" style="display: none;">
+                    <input type="text" id="searchInput" class="search-input" placeholder="ଗୀତ ଖୋଜନ୍ତୁ...">
+                    <button class="search-btn" id="executeSearch">🔍</button>
+                </div>
+                <div class="search-results-info" id="searchResultsInfo" style="display: none;"></div>
+                <div class="section-title rgb-text">All Songs</div>
+                <div class="song-list" id="allSongsContainer"></div>
+            </div>
+        </div>
+
+        <!-- Index Screen -->
+        <div id="indexScreen" class="screen">
+            <div class="app-header">
+                <div class="nav-icon" id="backBtn">←</div>
+                <div class="app-title rgb-text" id="indexTitle">Index</div>
+                <div class="nav-icon">🔍</div>
+            </div>
+            
+            <div class="content">
+                <div class="section-title rgb-text" id="indexCategoryTitle">Category</div>
+                <div class="grid-container" id="letterGrid"></div>
+            </div>
+        </div>
+
+        <!-- Song List Screen -->
+        <div id="songListScreen" class="screen">
+            <div class="app-header">
+                <div class="nav-icon" id="backToIndexBtn">←</div>
+                <div class="app-title rgb-text" id="songListTitle">Songs</div>
+                <div class="nav-icon">🔍</div>
+            </div>
+            
+            <div class="content">
+                <div class="section-title rgb-text" id="songListCategoryTitle">Songs</div>
+                <div class="song-list" id="songListContainer"></div>
+            </div>
+        </div>
+
+        <!-- Lyrics Screen -->
+        <div id="lyricsScreen" class="screen">
+            <div class="app-header">
+                <div class="nav-icon" id="backToSongListBtn">←</div>
+                <div class="app-title rgb-text" id="lyricsTitle">Song</div>
+                <div class="nav-icon" id="bookmarkActionBtn">🔖</div>
+            </div>
+            
+            <div class="content">
+                <div class="song-navigation">
+                    <button class="nav-btn" id="prevSongBtn">← Previous</button>
+                    <button class="nav-btn" id="nextSongBtn">Next →</button>
+                </div>
+                <div class="lyrics-container">
+                    <pre class="song-lyrics" id="songLyrics"></pre>
+                </div>
+                <div class="song-actions">
+                    <button class="action-btn" id="homeActionBtn">Home</button>
+                    <button class="action-btn" id="backActionBtn">Back</button>
+                    <button class="action-btn share-btn" id="shareBtn">Share</button>
+                    <button class="action-btn" id="bookmarkBtn">Bookmark</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy Policy Screen -->
+        <div id="privacyScreen" class="screen">
+            <div class="app-header">
+                <div class="nav-icon" id="backFromPrivacyBtn">←</div>
+                <div class="app-title">ଗୋପନୀୟତା ନୀତି</div>
+                <div class="nav-icon"></div>
+            </div>
+            
+            <div class="content">
+                <div class="privacy-policy" id="privacyContent">
+                    <!-- Privacy policy content will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Support Us Screen -->
+        <div id="supportScreen" class="screen">
+            <div class="app-header">
+                <div class="nav-icon" id="backFromSupportBtn">←</div>
+                <div class="app-title">Support Our Ministry</div>
+                <div class="nav-icon"></div>
+            </div>
+            
+            <div class="content">
+                <div class="support-container">
+                    <h3 class="section-title">🙏 ଜରୁରୀ ବିଜ୍ଞାପନ 🙏</h3>
+                    
+                    <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: 10px; margin-bottom: 20px;">
+                        <p style="text-align: center; margin-bottom: 15px;">
+                            App କୁ Playstore ରେ Upload କରିବାରେ କିଛି ସାହାଯ୍ୟ ର ଆବଶ୍ୟକ ପଡ଼ୁଛି | Donate ବା ଦାନ 1 ରୁ 100 ଟଙ୍କା ସକ୍ଷମ ଥୂଲେ ଅଧୂକ ବି କରିପାରନ୍ତି | ବାଧ୍ଯତା ନୁହେଁ କେବଳ ସାହାଯ୍ୟ | ଦୟାକରି ପ୍ରଭୁଙ୍କ ଗୌରବ ନିମନ୍ତେ ସାହାଯ୍ୟର ହାତ ବଢ଼ାଇବାକୁ ଇଛୁକ ଥୂଲେ:
+                        </p>
+                        
+                        <div class="qr-code-container">
+                            <img id="qrCodeImage" class="qr-code-img" src="" alt="PhonePe QR Code">
+                            <p style="text-align: center; margin-top: 10px;">QR Code Scan କରି ଦାନ କରନ୍ତୁ</p>
+                        </div>
+                        
+                        <p style="text-align: center; margin-top: 15px;">
+                            କିମ୍ବା ନିମ୍ନଲିଖିତ ଆକାଉଣ୍ଟ ନମ୍ବର ରେ ପଠାଇପାରିବେ | ଧନ୍ୟବାଦ | ଆମ ପାଇଁ ପ୍ରାର୍ଥନା କରନ୍ତୁ |
+                        </p>
+                    </div>
+                    
+                    <div style="background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px;">
+                        <h4 style="text-align: center; margin-bottom: 15px;">Donation Methods</h4>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <p><strong>UPI Payments:</strong></p>
+                            <p>Name: Prafulla Raita</p>
+                            <p>Google Pay: 8260026169</p>
+                            <p>PhonePe: 8260026169</p>
+                        </div>
+                        
+                        <div>
+                            <p><strong>Bank Transfer:</strong></p>
+                            <p>Bank: State Bank of India</p>
+                            <p>A/C No: 34018550907</p>
+                            <p>IFSC: SBIN0009028</p>
+                        </div>
+                    </div>
+                    
+                    <p style="text-align: center; margin-top: 20px; font-style: italic;">
+                        Your generous support helps us continue this ministry and spread God's word through technology.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notice Screen -->
+        <div id="noticeScreen" class="screen">
+            <div class="app-header">
+                <div class="nav-icon" id="backFromNoticeBtn">←</div>
+                <div class="app-title">Notice Board</div>
+                <div class="nav-icon"></div>
+            </div>
+            
+            <div class="content">
+                <div class="notice-container" id="noticeContainer">
+                    <!-- Notices will be loaded here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Devotion Screen -->
+        <div id="devotionScreen" class="screen">
+            <div class="app-header">
+                <div class="nav-icon" id="backFromDevotionBtn">←</div>
+                <div class="app-title">Today's Devotion</div>
+                <div class="nav-icon"></div>
+            </div>
+            
+            <div class="content">
+                <div class="devotion-container" id="devotionContainer">
+                    <!-- Devotion content will be loaded here -->
+                </div>
+            </div>
+        </div>
+        
+       <!-- Social Media Screen -->
+<div id="socialMediaScreen" class="screen">
+    <div class="app-header">
+        <div class="nav-icon" id="backFromSocialMediaBtn">←</div>
+        <div class="app-title">Our Social Media</div>
+        <div class="nav-icon"></div>
+    </div>
+    
+    <div class="content">
+        <div class="social-media-container" id="socialMediaContainer">
+            <!-- Default social media links will be shown if Firebase fails -->
+            <div class="social-media-item">
+                <div class="social-icon">📘</div>
+                <div class="social-details">
+                    <div class="social-name">Facebook</div>
+                    <a href="https://www.facebook.com" target="_blank" class="social-link">https://www.facebook.com</a>
+                </div>
+            </div>
+            <div class="social-media-item">
+                <div class="social-icon">▶️</div>
+                <div class="social-details">
+                    <div class="social-name">YouTube</div>
+                    <a href="https://www.youtube.com" target="_blank" class="social-link">https://www.youtube.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <!-- Admin Login Screen -->
+        <div id="adminLoginScreen" class="screen">
+            <div class="app-header">
+                <div class="nav-icon" id="backFromAdminLoginBtn">←</div>
+                <div class="app-title">Admin Login</div>
+                <div class="nav-icon"></div>
+            </div>
+            
+            <div class="content">
+                <div class="section-title">Admin Login</div>
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="adminEmail">Email</label>
+                        <input type="email" id="adminEmail" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <input type="password" id="adminPassword" class="form-control" required>
+                    </div>
+                    <button type="submit" class="admin-btn btn-primary">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Admin Panel Screen -->
+        <div id="adminScreen" class="screen">
+            <div class="app-header">
+                <div class="nav-icon" id="backFromAdminBtn">←</div>
+                <div class="app-title">Admin Panel</div>
+                <div class="nav-icon" id="logoutBtn">🚪</div>
+            </div>
+            
+            <div class="content">
+                <div class="admin-panel">
+                    <h3 style="text-align:center;margin-bottom:15px;">Song Management</h3>
+                    <form id="songForm" class="admin-form">
+                        <div class="form-group">
+                            <label for="songCategory">Category</label>
+                            <select id="songCategory" class="form-control" required>
+                                <option value="">Select Category</option>
+                                <option value="odia">ଓଡ଼ିଆ ଗୀତ</option>
+                                <option value="hindi">ହିନ୍ଦୀ ଗୀତ</option>
+                                <option value="english">English Songs</option>
+                                <option value="worship">ପ୍ରାର୍ଥନା ଗୀତ</option>
+                                <option value="sankirtan">ସଂକୀର୍ତ୍ତନ</option>
+                                <option value="jjc">J. J. C. HOME</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="songLetter">Letter</label>
+                            <input type="text" id="songLetter" class="form-control" required maxlength="1">
+                        </div>
+                        <div class="form-group">
+                            <label for="songTitleOdia">Title (Odia)</label>
+                            <input type="text" id="songTitleOdia" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="songTitleEnglish">Title (English)</label>
+                            <input type="text" id="songTitleEnglish" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="songLyricsAdmin">Lyrics</label>
+                            <textarea id="songLyricsAdmin" class="form-control" required></textarea>
+                        </div>
+                        <input type="hidden" id="songId">
+                        <div class="admin-actions">
+                            <button type="submit" id="saveSongBtn" class="admin-btn btn-primary">Save</button>
+                            <button type="button" id="updateSongBtn" class="admin-btn btn-secondary" disabled>Update</button>
+                            <button type="button" id="deleteSongBtn" class="admin-btn btn-danger" disabled>Delete</button>
+                            <button type="button" id="clearFormBtn" class="admin-btn btn-secondary">Clear</button>
+                        </div>
+                    </form>
+                    
+                    <div class="admin-song-list" id="adminSongList">
+                        <!-- Songs will be listed here -->
+                    </div>
+                    
+                    <h3 style="text-align:center;margin:30px 0 15px;">Support & Notice Management</h3>
+                    
+                    <div class="form-group">
+                        <label for="qrCodeUrl">PhonePe QR Code URL</label>
+                        <input type="text" id="qrCodeUrl" class="form-control" placeholder="Enter image URL for QR code">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newNoticeTitle">New Notice Title</label>
+                        <input type="text" id="newNoticeTitle" class="form-control" placeholder="Enter notice title">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newNoticeContent">New Notice Content</label>
+                        <textarea id="newNoticeContent" class="form-control" placeholder="Enter notice content"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newNoticeLinkUrl">Notice Link URL (optional)</label>
+                        <input type="text" id="newNoticeLinkUrl" class="form-control" placeholder="Enter link URL for notice">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="newNoticeImageUrl">Notice Image URL (optional)</label>
+                        <input type="text" id="newNoticeImageUrl" class="form-control" placeholder="Enter image URL for notice">
+                        <img id="noticeImagePreview" class="notice-image-preview" src="" alt="Notice Image Preview">
+                    </div>
+                    
+                    <input type="hidden" id="currentNoticeId">
+                    
+                    <div class="admin-actions">
+                        <button type="button" id="updateQrCodeBtn" class="admin-btn btn-primary">Update QR Code</button>
+                        <button type="button" id="addNoticeBtn" class="admin-btn btn-primary">Add Notice</button>
+                        <button type="button" id="updateNoticeBtn" class="admin-btn btn-secondary" style="display:none;">Update Notice</button>
+                        <button type="button" id="cancelNoticeBtn" class="admin-btn btn-secondary" style="display:none;">Cancel</button>
+                    </div>
+                    
+                    <div class="admin-song-list" id="adminNoticesList" style="margin-top:20px;">
+                        <h4 style="margin:15px 0 10px;">Current Notices</h4>
+                        <!-- Notices will be listed here -->
+                    </div>
+                    
+                    <h3 style="text-align:center;margin:30px 0 15px;">Devotion Management</h3>
+                    
+                    <div class="form-group">
+                        <label for="devotionTitle">Devotion Title</label>
+                        <input type="text" id="devotionTitle" class="form-control" placeholder="Enter devotion title">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="devotionContent">Devotion Content</label>
+                        <textarea id="devotionContent" class="form-control" placeholder="Enter devotion content"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="devotionVerse">Bible Verse</label>
+                        <textarea id="devotionVerse" class="form-control" placeholder="Enter Bible verse and reference"></textarea>
+                    </div>
+                    
+                    <input type="hidden" id="currentDevotionId">
+                    
+                    <div class="admin-actions">
+                        <button type="button" id="saveDevotionBtn" class="admin-btn btn-primary">Save Today's Devotion</button>
+                    </div>
+                    
+                    <h3 style="text-align:center;margin:30px 0 15px;">Social Media Management</h3>
+                    
+                    <div class="form-group">
+                        <label for="socialMediaName">Platform Name</label>
+                        <input type="text" id="socialMediaName" class="form-control" placeholder="e.g. Facebook, YouTube">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="socialMediaUrl">Profile URL</label>
+                        <input type="text" id="socialMediaUrl" class="form-control" placeholder="Enter full URL">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="socialMediaIcon">Icon (emoji)</label>
+                        <input type="text" id="socialMediaIcon" class="form-control" placeholder="Enter emoji like 📘, ▶️">
+                    </div>
+                    
+                    <input type="hidden" id="currentSocialMediaId">
+                    
+                    <div class="admin-actions">
+                        <button type="button" id="addSocialMediaBtn" class="admin-btn btn-primary">Add Social Media</button>
+                        <button type="button" id="updateSocialMediaBtn" class="admin-btn btn-secondary" style="display:none;">Update</button>
+                        <button type="button" id="deleteSocialMediaBtn" class="admin-btn btn-danger" style="display:none;">Delete</button>
+                    </div>
+                    
+                    <div class="admin-song-list" id="adminSocialMediaList" style="margin-top:20px;">
+                        <h4 style="margin:15px 0 10px;">Current Social Media Links</h4>
+                        <!-- Social media links will be listed here -->
+                    </div>
+                    
+                    <h3 style="text-align:center;margin:30px 0 15px;">Privacy Policy Management</h3>
+                    
+                    <div class="privacy-form">
+                        <div class="form-group">
+                            <label for="privacyPolicyContent">Privacy Policy Content</label>
+                            <textarea id="privacyPolicyContent" class="form-control" rows="8"></textarea>
+                        </div>
+                        <div class="admin-actions">
+                            <button type="button" id="savePrivacyBtn" class="admin-btn btn-primary">Save Privacy Policy</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="app-footer">
+            <div class="footer-scroll-text">ସଦାପ୍ରଭୁଙ୍କ ଉଦ୍ଦେଶ୍ୟରେ ନୂତନ ଗୀତ ଗାନ କର | Prafulla Raita</div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCOcxfMG3xC_4oqkA9vlmrT0vj0WRPInCc",
+            authDomain: "worshipsong-3b42a.firebaseapp.com",
+            databaseURL: "https://worshipsong-3b42a-default-rtdb.firebaseio.com",
+            projectId: "worshipsong-3b42a",
+            storageBucket: "worshipsong-3b42a.appspot.com",
+            messagingSenderId: "1234567890",
+            appId: "1:1234567890:web:abcdef1234567890"
+        };
+
+        // Initialize Firebase
+        const app = firebase.initializeApp(firebaseConfig);
+        const database = firebase.database(app);
+        const auth = firebase.auth(app);
+        
+        // Admin credentials
+        const ADMIN_EMAIL = "admin@example.com";
+        const ADMIN_PASSWORD = "admin123";
+        
+        // App state
+        const appState = {
+            currentCategory: null,
+            currentLetter: null,
+            currentSong: null,
+            currentSongIndex: 0,
+            currentSongList: [],
+            bookmarkedSongs: JSON.parse(localStorage.getItem('bookmarkedSongs')) || [],
+            isAdmin: false,
+            adminSongs: [],
+            recentSongs: [],
+            qrCodeUrl: "",
+            notices: [],
+            devotion: null,
+            socialMedia: [],
+            privacyPolicy: ""
+        };
+
+        // Bible verses in English
+        const bibleVerses = [
+            {
+                verse: "For God so loved the world that he gave his one and only Son, that whoever believes in him shall not perish but have eternal life.",
+                reference: "John 3:16"
+            },
+            {
+                verse: "If you declare with your mouth, 'Jesus is Lord,' and believe in your heart that God raised him from the dead, you will be saved.",
+                reference: "Romans 10:9"
+            },
+            {
+                verse: "Now this is eternal life: that they know you, the only true God, and Jesus Christ, whom you have sent.",
+                reference: "John 17:3"
+            },
+            {
+                verse: "I can do all this through him who gives me strength.",
+                reference: "Philippians 4:13"
+            },
+            {
+                verse: "The Lord is my light and my salvation—whom shall I fear? The Lord is the stronghold of my life—of whom shall I afraid?",
+                reference: "Psalm 27:1"
+            }
+        ];
+
+        // Sample song lyrics
+        const sampleSongs = {
+            odia: {
+                "ଅ": {
+                    "song1": {
+                        "titleOdia": "ଅତି ମଧୁର ନାମ ତୁମେ",
+                        "titleEnglish": "Your Name is Very Sweet",
+                        "lyrics": "ଅତି ମଧୁର ନାମ ତୁମେ\nଯୀଶୁ ମଧୁର ନାମ ତୁମେ\nମୋ ପ୍ରାଣରେ ବସିଛନ୍ତି\nତୁମେ ମଧୁର ନାମ ତୁମେ\n\nମୋ ହୃଦୟେ ତୁମେ ଥାଅ\nମୋ ଜୀବନେ ତୁମେ ଥାଅ\nମୋ ସର୍ବସ୍ୱ ତୁମେ ହେବ\nତୁମେ ମଧୁର ନାମ ତୁମେ"
+                    }
+                },
+                "କ": {
+                    "song1": {
+                        "titleOdia": "କ୍ରୁଶରେ ଯୀଶୁ ମରିଛନ୍ତି",
+                        "titleEnglish": "Jesus Died on the Cross",
+                        "lyrics": "କ୍ରୁଶରେ ଯୀଶୁ ମରିଛନ୍ତି\nମୋ ପାପ ନିମନ୍ତେ ମରିଛନ୍ତି\nତାଙ୍କ ରକ୍ତ ମୋତେ ଧୋଇଛି\nମୁଁ ପବିତ୍ର ହୋଇଛି\n\nଆଜି ମୁଁ ଉଦ୍ଧାର ପାଇଛି\nଯୀଶୁଙ୍କ କୃପା ବହି ଆସିଛି\nତାଙ୍କ ପ୍ରେମ ଅତୁଳନୀୟ\nତାଙ୍କ ଦୟା ଅସୀମ"
+                    }
+                }
+            },
+            hindi: {
+                "ह": {
+                    "song1": {
+                        "titleOdia": "हम सब मिलकर गाएँ",
+                        "titleEnglish": "Let Us All Sing Together",
+                        "lyrics": "हम सब मिलकर गाएँ\nप्रभु यीशु की महिमा गाएँ\nउसके प्यार की कहानी\nसारे संसार को सुनाएँ\n\nवह हमारा उद्धारकर्ता\nवह हमारा सच्चा मित्र\nहम उसके लिए जिएँ\nहम उसके लिए मरें"
+                    }
+                }
+            },
+            english: {
+                "A": {
+                    "song1": {
+                        "titleOdia": "Amazing Grace",
+                        "titleEnglish": "Amazing Grace",
+                        "lyrics": "Amazing grace, how sweet the sound\nThat saved a wretch like me\nI once was lost, but now am found\nWas blind, but now I see\n\n'Twas grace that taught my heart to fear\nAnd grace my fears relieved\nHow precious did that grace appear\nThe hour I first believed"
+                    }
+                }
+            },
+            worship: {
+                "ପ": {
+                    "song1": {
+                        "titleOdia": "ପ୍ରଭୁ ତୁମେ ମୋ ଜୀବନ",
+                        "titleEnglish": "Lord You Are My Life",
+                        "lyrics": "ପ୍ରଭୁ ତୁମେ ମୋ ଜୀବନ\nତୁମେ ମୋ ଶକ୍ତି, ତୁମେ ମୋ ଆଶା\nତୁମେ ମୋ ସର୍ବସ୍ୱ\nତୁମେ ମୋ ଜୀବନ\n\nତୁମେ ନାହିଁ ତ ମୁଁ ନାହିଁ\nତୁମେ ବିନା ଜୀବନ ଅର୍ଥହୀନ\nତୁମେ ମୋ ଜୀବନ\nତୁମେ ମୋ ସର୍ବସ୍ୱ"
+                    }
+                }
+            },
+            sankirtan: {
+                "ହ": {
+                    "song1": {
+                        "titleOdia": "ହରେ କୃଷ୍ଣ ହରେ କୃଷ୍ଣ",
+                        "titleEnglish": "Hare Krishna Hare Krishna",
+                        "lyrics": "ହରେ କୃଷ୍ଣ ହରେ କୃଷ୍ଣ\nକୃଷ୍ଣ କୃଷ୍ଣ ହରେ ହରେ\nହରେ ରାମ ହରେ ରାମ\nରାମ ରାମ ହରେ ହରେ\n\nଏହି ମହାମନ୍ତ୍ର ଉଚ୍ଚାରଣେ\nପାପ ହରେ ମନ ଶୁଦ୍ଧ କରେ\nଭକ୍ତି ଭାବେ ଗାଅ ସବୁଜନ\nପାଅ ପ୍ରଭୁଙ୍କ ଅନୁଗ୍ରହ"
+                    }
+                }
+            },
+            jjc: {
+                "J": {
+                    "song1": {
+                        "titleOdia": "JJC Home Anthem",
+                        "titleEnglish": "JJC Home Anthem",
+                        "lyrics": "We are children of Jehovah Jireh\nHe provides all our needs\nIn His love we are sheltered\nIn His grace we are freed\n\nPraise the Lord for His goodness\nPraise Him all the day long\nIn JJC Home we worship\nWith joyful hearts and song"
+                    }
+                }
+            }
+        };
+
+        // Screens
+        const screens = {
+            home: document.getElementById('homeScreen'),
+            allSongs: document.getElementById('allSongsScreen'),
+            index: document.getElementById('indexScreen'),
+            songList: document.getElementById('songListScreen'),
+            lyrics: document.getElementById('lyricsScreen'),
+            privacy: document.getElementById('privacyScreen'),
+            support: document.getElementById('supportScreen'),
+            notice: document.getElementById('noticeScreen'),
+            devotion: document.getElementById('devotionScreen'),
+            socialMedia: document.getElementById('socialMediaScreen'),
+            admin: document.getElementById('adminScreen'),
+            adminLogin: document.getElementById('adminLoginScreen')
+        };
+
+        // Navigation functions
+        function showScreen(screen) {
+            Object.values(screens).forEach(s => {
+                s.classList.remove('active');
+            });
+            screen.classList.add('active');
+        }
+
+        // Get random Bible verse
+        function getRandomVerse() {
+            const randomIndex = Math.floor(Math.random() * bibleVerses.length);
+            return bibleVerses[randomIndex];
+        }
+
+        // Update daily verse
+        function updateDailyVerse() {
+            const verse = getRandomVerse();
+            const verseElement = document.getElementById('dailyVerse');
+            verseElement.innerHTML = `"${verse.verse}"<span class="verse-ref">${verse.reference}</span>`;
+        }
+
+        // Toggle sidebar
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('open');
+        }
+
+        // Close sidebar when clicking outside
+        document.addEventListener('click', function(event) {
+            const sidebar = document.getElementById('sidebar');
+            const menuBtn = document.getElementById('menuBtn');
+            
+            if (!sidebar.contains(event.target) && event.target !== menuBtn && !menuBtn.contains(event.target)) {
+                sidebar.classList.remove('open');
+            }
+        });
+
+        // Get category name
+        function getCategoryName(category) {
+            const names = {
+                odia: 'ଓଡ଼ିଆ ଗୀତ',
+                hindi: 'ହିନ୍ଦୀ ଗୀତ',
+                english: 'English Songs',
+                worship: 'ପ୍ରାର୍ଥନା ଗୀତ',
+                sankirtan: 'ସଂକୀର୍ତ୍ତନ',
+                jjc: 'J. J. C. HOME'
+            };
+            return names[category] || category;
+        }
+
+        // Load all songs with search functionality
+        function loadAllSongs() {
+            const container = document.getElementById('allSongsContainer');
+            container.innerHTML = '<div class="loading-spinner"></div>';
+            
+            // First try to load from Firebase
+            database.ref('songs').once('value')
+                .then(snapshot => {
+                    const songsData = snapshot.val();
+                    container.innerHTML = '';
+                    
+                    if (!songsData) {
+                        // If no data in Firebase, use sample songs
+                        loadSampleSongs(container);
+                        return;
+                    }
+                    
+                    // Flatten the song structure and get all songs
+                    const allSongs = [];
+                    Object.keys(songsData).forEach(category => {
+                        Object.keys(songsData[category]).forEach(letter => {
+                            Object.keys(songsData[category][letter]).forEach(songId => {
+                                const songData = songsData[category][letter][songId];
+                                const songTitleOdia = songData.titleOdia || songData.title || 'Untitled Song';
+                                const songTitleEnglish = songData.titleEnglish || '';
+                                allSongs.push({
+                                    id: songId,
+                                    category: category,
+                                    letter: letter,
+                                    titleOdia: songTitleOdia,
+                                    titleEnglish: songTitleEnglish,
+                                    lyrics: songData.lyrics || '',
+                                    timestamp: songData.timestamp || 0
+                                });
+                            });
+                        });
+                    });
+                    
+                    // Sort songs alphabetically by title
+                    allSongs.sort((a, b) => {
+                        const titleA = a.titleOdia || '';
+                        const titleB = b.titleOdia || '';
+                        return titleA.localeCompare(titleB);
+                    });
+                    
+                    // Store the current song list for navigation
+                    appState.currentSongList = allSongs;
+                    
+                    // Display all songs with numbers and both titles
+                    displaySongsInContainer(allSongs, container);
+                    
+                    showScreen(screens.allSongs);
+                })
+                .catch(error => {
+                    console.error("Error loading all songs from Firebase:", error);
+                    // If Firebase fails, use sample songs
+                    loadSampleSongs(container);
+                });
+        }
+
+        // Load sample songs when Firebase is not available
+        function loadSampleSongs(container) {
+            container.innerHTML = '';
+            const allSongs = [];
+            
+            Object.keys(sampleSongs).forEach(category => {
+                Object.keys(sampleSongs[category]).forEach(letter => {
+                    Object.keys(sampleSongs[category][letter]).forEach(songId => {
+                        const songData = sampleSongs[category][letter][songId];
+                        allSongs.push({
+                            id: songId,
+                            category: category,
+                            letter: letter,
+                            titleOdia: songData.titleOdia,
+                            titleEnglish: songData.titleEnglish,
+                            lyrics: songData.lyrics,
+                            timestamp: Date.now()
+                        });
+                    });
+                });
+            });
+            
+            // Sort songs alphabetically by title
+            allSongs.sort((a, b) => {
+                const titleA = a.titleOdia || '';
+                const titleB = b.titleOdia || '';
+                return titleA.localeCompare(titleB);
+            });
+            
+            // Store the current song list for navigation
+            appState.currentSongList = allSongs;
+            
+            // Display all songs with numbers and both titles
+            displaySongsInContainer(allSongs, container);
+            
+            showScreen(screens.allSongs);
+        }
+
+        // Display songs in a container
+        function displaySongsInContainer(songs, container) {
+            if (songs.length === 0) {
+                container.innerHTML = '<div class="no-songs">No songs found</div>';
+                return;
+            }
+            
+            songs.forEach((song, index) => {
+                const songItem = document.createElement('div');
+                songItem.className = 'song-item';
+                songItem.innerHTML = `
+                    <div class="song-number">${index + 1}</div>
+                    <div>
+                        <div style="font-weight:600">${song.titleOdia}</div>
+                        ${song.titleEnglish ? `<div style="font-size:14px;color:rgba(255,255,255,0.7)">${song.titleEnglish}</div>` : ''}
+                        <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:5px;">${getCategoryName(song.category)}</div>
+                    </div>
+                `;
+                songItem.addEventListener('click', () => {
+                    showSong({
+                        id: song.id,
+                        category: song.category,
+                        letter: song.letter,
+                        title: song.titleOdia,
+                        lyrics: song.lyrics
+                    }, index);
+                });
+                container.appendChild(songItem);
+            });
+        }
+
+        // Search songs function
+        function searchSongs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+            if (!searchTerm) {
+                document.getElementById('searchResultsInfo').style.display = 'none';
+                loadAllSongs();
+                return;
+            }
+            
+            const container = document.getElementById('allSongsContainer');
+            container.innerHTML = '<div class="loading-spinner"></div>';
+            
+            // First try Firebase
+            database.ref('songs').once('value')
+                .then(snapshot => {
+                    const songsData = snapshot.val();
+                    container.innerHTML = '';
+                    
+                    if (!songsData) {
+                        // If no Firebase data, search sample songs
+                        searchSampleSongs(searchTerm, container);
+                        return;
+                    }
+                    
+                    // Flatten the song structure and get all songs
+                    const allSongs = [];
+                    Object.keys(songsData).forEach(category => {
+                        Object.keys(songsData[category]).forEach(letter => {
+                            Object.keys(songsData[category][letter]).forEach(songId => {
+                                const songData = songsData[category][letter][songId];
+                                const songTitleOdia = songData.titleOdia || songData.title || 'Untitled Song';
+                                const songTitleEnglish = songData.titleEnglish || '';
+                                allSongs.push({
+                                    id: songId,
+                                    category: category,
+                                    letter: letter,
+                                    titleOdia: songTitleOdia,
+                                    titleEnglish: songTitleEnglish,
+                                    lyrics: songData.lyrics || '',
+                                    timestamp: songData.timestamp || 0
+                                });
+                            });
+                        });
+                    });
+                    
+                    // Filter songs based on search term
+                    const filteredSongs = allSongs.filter(song => {
+                        const odiaMatch = song.titleOdia.toLowerCase().includes(searchTerm);
+                        const englishMatch = song.titleEnglish.toLowerCase().includes(searchTerm);
+                        const lyricsMatch = song.lyrics.toLowerCase().includes(searchTerm);
+                        return odiaMatch || englishMatch || lyricsMatch;
+                    });
+                    
+                    // Update search results info
+                    const resultsInfo = document.getElementById('searchResultsInfo');
+                    resultsInfo.textContent = `${filteredSongs.length} songs found for "${searchTerm}"`;
+                    resultsInfo.style.display = 'block';
+                    
+                    if (filteredSongs.length === 0) {
+                        container.innerHTML = '<div class="no-results">No songs match your search</div>';
+                        return;
+                    }
+                    
+                    // Store the current song list for navigation
+                    appState.currentSongList = filteredSongs;
+                    
+                    // Display filtered songs
+                    displaySongsInContainer(filteredSongs, container);
+                })
+                .catch(error => {
+                    console.error("Error searching songs in Firebase:", error);
+                    // If Firebase fails, search sample songs
+                    searchSampleSongs(searchTerm, container);
+                });
+        }
+
+        // Search sample songs
+        function searchSampleSongs(searchTerm, container) {
+            const allSongs = [];
+            
+            Object.keys(sampleSongs).forEach(category => {
+                Object.keys(sampleSongs[category]).forEach(letter => {
+                    Object.keys(sampleSongs[category][letter]).forEach(songId => {
+                        const songData = sampleSongs[category][letter][songId];
+                        allSongs.push({
+                            id: songId,
+                            category: category,
+                            letter: letter,
+                            titleOdia: songData.titleOdia,
+                            titleEnglish: songData.titleEnglish,
+                            lyrics: songData.lyrics,
+                            timestamp: Date.now()
+                        });
+                    });
+                });
+            });
+            
+            // Filter songs based on search term
+            const filteredSongs = allSongs.filter(song => {
+                const odiaMatch = song.titleOdia.toLowerCase().includes(searchTerm);
+                const englishMatch = song.titleEnglish.toLowerCase().includes(searchTerm);
+                const lyricsMatch = song.lyrics.toLowerCase().includes(searchTerm);
+                return odiaMatch || englishMatch || lyricsMatch;
+            });
+            
+            // Update search results info
+            const resultsInfo = document.getElementById('searchResultsInfo');
+            resultsInfo.textContent = `${filteredSongs.length} songs found for "${searchTerm}"`;
+            resultsInfo.style.display = 'block';
+            
+            if (filteredSongs.length === 0) {
+                container.innerHTML = '<div class="no-results">No songs match your search</div>';
+                return;
+            }
+            
+            // Store the current song list for navigation
+            appState.currentSongList = filteredSongs;
+            
+            // Display filtered songs
+            displaySongsInContainer(filteredSongs, container);
+        }
+
+        // Load category index with complete Odia letters
+        function loadCategoryIndex(category) {
+            appState.currentCategory = category;
+            document.getElementById('indexTitle').textContent = getCategoryName(category);
+            document.getElementById('indexCategoryTitle').textContent = getCategoryName(category);
+            
+            const letterGrid = document.getElementById('letterGrid');
+            letterGrid.innerHTML = '';
+            
+            // For Odia letters
+            if (category === 'odia' || category === 'hindi' || 
+                category === 'worship' || category === 'sankirtan' || category === 'jjc') {
+                // Complete list of Odia letters
+                const odiaLetters = [
+                    // Vowels
+                    'ଅ', 'ଆ', 'ଇ', 'ଈ', 'ଉ', 'ଊ', 'ଋ', 'ୠ', 'ଌ', 'ୡ', 
+                    'ଏ', 'ଐ', 'ଓ', 'ଔ',
+                    
+                    // Consonants
+                    'କ', 'ଖ', 'ଗ', 'ଘ', 'ଙ',
+                    'ଚ', 'ଛ', 'ଜ', 'ଝ', 'ଞ',
+                    'ଟ', 'ଠ', 'ଡ', 'ଢ', 'ଣ',
+                    'ତ', 'ଥ', 'ଦ', 'ଧ', 'ନ',
+                    'ପ', 'ଫ', 'ବ', 'ଭ', 'ମ',
+                    'ଯ', 'ର', 'ଲ', 'ଳ', 'ଵ',
+                    'ଶ', 'ଷ', 'ସ', 'ହ',
+                    
+                    // Additional letters and conjuncts
+                    'ୟ', 'ଲ', 'ଡ଼', 'ଢ଼', 'ଙ୍କ', 'ଞ୍ଚ',
+                    'ଣ୍ଟ', 'ନ୍ତ', 'ନ୍ଦ', 'ମ୍ପ', 'ମ୍ବ',
+                    'କ୍ଷ', 'ତ୍ର', 'ଜ୍ଞ', 'ଶ୍ର'
+                ];
+                
+                odiaLetters.forEach(letter => {
+                    const button = document.createElement('button');
+                    button.className = 'grid-button';
+                    button.textContent = letter;
+                    button.addEventListener('click', () => loadSongs(category, letter));
+                    letterGrid.appendChild(button);
+                });
+            } 
+            // For English letters
+            else if (category === 'english') {
+                for (let i = 65; i <= 90; i++) {
+                    const letter = String.fromCharCode(i);
+                    const button = document.createElement('button');
+                    button.className = 'grid-button';
+                    button.textContent = letter;
+                    button.addEventListener('click', () => loadSongs(category, letter));
+                    letterGrid.appendChild(button);
+                }
+            }
+            
+            showScreen(screens.index);
+            document.getElementById('sidebar').classList.remove('open');
+        }
+
+        // Load songs for category and letter
+        function loadSongs(category, letter) {
+            appState.currentCategory = category;
+            appState.currentLetter = letter;
+            
+            document.getElementById('songListTitle').textContent = getCategoryName(category);
+            document.getElementById('songListCategoryTitle').textContent = `${getCategoryName(category)} - ${letter}`;
+            
+            const container = document.getElementById('songListContainer');
+            container.innerHTML = '<div class="loading-spinner"></div>';
+            
+            // First try Firebase
+            database.ref(`songs/${category}/${letter}`).once('value')
+                .then(snapshot => {
+                    const songs = snapshot.val();
+                    container.innerHTML = '';
+                    
+                    if (!songs) {
+                        // If no Firebase data, check sample songs
+                        if (sampleSongs[category] && sampleSongs[category][letter]) {
+                            loadSampleCategorySongs(category, letter, container);
+                        } else {
+                            container.innerHTML = '<div style="text-align:center;padding:40px">No songs found</div>';
+                        }
+                        return;
+                    }
+                    
+                    // Convert to array if it's an object
+                    const songsArray = [];
+                    Object.keys(songs).forEach(key => {
+                        const songData = songs[key];
+                        songsArray.push({
+                            id: key,
+                            category: category,
+                            letter: letter,
+                            title: songData.titleOdia || songData.title || 'Untitled Song',
+                            lyrics: songData.lyrics || '',
+                            timestamp: songData.timestamp || 0
+                        });
+                    });
+                    
+                    // Store the current song list for navigation
+                    appState.currentSongList = songsArray;
+                    
+                    displayCategorySongs(songsArray, container, category, letter);
+                    
+                    showScreen(screens.songList);
+                })
+                .catch(error => {
+                    console.error("Error loading songs from Firebase:", error);
+                    // If Firebase fails, check sample songs
+                    if (sampleSongs[category] && sampleSongs[category][letter]) {
+                        loadSampleCategorySongs(category, letter, container);
+                    } else {
+                        container.innerHTML = '<div style="text-align:center;padding:40px">Error loading songs</div>';
+                    }
+                });
+        }
+
+        // Load sample songs for a specific category and letter
+        function loadSampleCategorySongs(category, letter, container) {
+            const songsData = sampleSongs[category][letter];
+            const songsArray = [];
+            
+            Object.keys(songsData).forEach(songId => {
+                const songData = songsData[songId];
+                songsArray.push({
+                    id: songId,
+                    category: category,
+                    letter: letter,
+                    title: songData.titleOdia,
+                    lyrics: songData.lyrics,
+                    timestamp: Date.now()
+                });
+            });
+            
+            // Store the current song list for navigation
+            appState.currentSongList = songsArray;
+            
+            displayCategorySongs(songsArray, container, category, letter);
+            
+            showScreen(screens.songList);
+        }
+
+        // Display songs in category view
+        function displayCategorySongs(songsArray, container, category, letter) {
+            if (songsArray.length === 0) {
+                container.innerHTML = '<div style="text-align:center;padding:40px">No songs found</div>';
+                return;
+            }
+            
+            songsArray.forEach((song, index) => {
+                const songItem = document.createElement('div');
+                songItem.className = 'song-item';
+                songItem.innerHTML = `
+                    <div class="song-number">${index + 1}</div>
+                    <div style="font-weight:600">${song.title || 'Untitled Song'}</div>
+                `;
+                songItem.addEventListener('click', () => {
+                    showSong({
+                        id: song.id,
+                        category: category,
+                        letter: letter,
+                        title: song.title,
+                        lyrics: song.lyrics
+                    }, index);
+                });
+                container.appendChild(songItem);
+            });
+        }
+
+        // Show song lyrics
+        function showSong(song, index) {
+            if (!song) {
+                console.error("No song data provided");
+                return;
+            }
+            
+            // Ensure we have required fields
+            song.id = song.id || `${song.category}-${song.letter}-${Date.now()}`;
+            song.title = song.title || 'Untitled Song';
+            song.lyrics = song.lyrics || "Lyrics not available";
+            
+            appState.currentSong = song;
+            appState.currentSongIndex = index;
+            
+            document.getElementById('lyricsTitle').textContent = song.title;
+            document.getElementById('songLyrics').textContent = song.lyrics;
+            
+            // Scroll to top of lyrics container
+            document.querySelector('.lyrics-container').scrollTop = 0;
+            
+            // Update bookmark button
+            const isBookmarked = appState.bookmarkedSongs.some(s => s.id === song.id);
+            document.getElementById('bookmarkBtn').textContent = isBookmarked ? 'Bookmarked' : 'Bookmark';
+            document.getElementById('bookmarkActionBtn').textContent = isBookmarked ? '🔖' : '📖';
+            
+            // Update navigation buttons
+            updateNavigationButtons();
+            
+            showScreen(screens.lyrics);
+        }
+
+        // Update navigation buttons state
+        function updateNavigationButtons() {
+            const prevBtn = document.getElementById('prevSongBtn');
+            const nextBtn = document.getElementById('nextSongBtn');
+            
+            prevBtn.disabled = appState.currentSongIndex <= 0;
+            nextBtn.disabled = appState.currentSongIndex >= appState.currentSongList.length - 1;
+        }
+
+        // Navigate to previous song
+        function navigateToPreviousSong() {
+            if (appState.currentSongIndex > 0) {
+                const prevIndex = appState.currentSongIndex - 1;
+                const prevSongId = appState.currentSongList[prevIndex].id;
+                
+                // Try to load from Firebase first
+                database.ref(`songs/${appState.currentCategory}/${appState.currentLetter}/${prevSongId}`).once('value')
+                    .then(songSnapshot => {
+                        const fullSongData = songSnapshot.val();
+                        if (fullSongData) {
+                            showSong({
+                                id: prevSongId,
+                                category: appState.currentCategory,
+                                letter: appState.currentLetter,
+                                title: fullSongData.titleOdia || fullSongData.title || 'Untitled Song',
+                                lyrics: fullSongData.lyrics || ''
+                            }, prevIndex);
+                        } else {
+                            // If not in Firebase, check sample songs
+                            if (sampleSongs[appState.currentCategory] && 
+                                sampleSongs[appState.currentCategory][appState.currentLetter] &&
+                                sampleSongs[appState.currentCategory][appState.currentLetter][prevSongId]) {
+                                const songData = sampleSongs[appState.currentCategory][appState.currentLetter][prevSongId];
+                                showSong({
+                                    id: prevSongId,
+                                    category: appState.currentCategory,
+                                    letter: appState.currentLetter,
+                                    title: songData.titleOdia,
+                                    lyrics: songData.lyrics
+                                }, prevIndex);
+                            }
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error loading previous song from Firebase:", error);
+                        // If Firebase fails, check sample songs
+                        if (sampleSongs[appState.currentCategory] && 
+                            sampleSongs[appState.currentCategory][appState.currentLetter] &&
+                            sampleSongs[appState.currentCategory][appState.currentLetter][prevSongId]) {
+                            const songData = sampleSongs[appState.currentCategory][appState.currentLetter][prevSongId];
+                            showSong({
+                                id: prevSongId,
+                                category: appState.currentCategory,
+                                letter: appState.currentLetter,
+                                title: songData.titleOdia,
+                                lyrics: songData.lyrics
+                            }, prevIndex);
+                        }
+                    });
+            }
+        }
+
+        // Navigate to next song
+        function navigateToNextSong() {
+            if (appState.currentSongIndex < appState.currentSongList.length - 1) {
+                const nextIndex = appState.currentSongIndex + 1;
+                const nextSongId = appState.currentSongList[nextIndex].id;
+                
+                // Try to load from Firebase first
+                database.ref(`songs/${appState.currentCategory}/${appState.currentLetter}/${nextSongId}`).once('value')
+                    .then(songSnapshot => {
+                        const fullSongData = songSnapshot.val();
+                        if (fullSongData) {
+                            showSong({
+                                id: nextSongId,
+                                category: appState.currentCategory,
+                                letter: appState.currentLetter,
+                                title: fullSongData.titleOdia || fullSongData.title || 'Untitled Song',
+                                lyrics: fullSongData.lyrics || ''
+                            }, nextIndex);
+                        } else {
+                            // If not in Firebase, check sample songs
+                            if (sampleSongs[appState.currentCategory] && 
+                                sampleSongs[appState.currentCategory][appState.currentLetter] &&
+                                sampleSongs[appState.currentCategory][appState.currentLetter][nextSongId]) {
+                                const songData = sampleSongs[appState.currentCategory][appState.currentLetter][nextSongId];
+                                showSong({
+                                    id: nextSongId,
+                                    category: appState.currentCategory,
+                                    letter: appState.currentLetter,
+                                    title: songData.titleOdia,
+                                    lyrics: songData.lyrics
+                                }, nextIndex);
+                            }
+                        }
+                    })
+                    .catch(error => {
+                        console.error("Error loading next song from Firebase:", error);
+                        // If Firebase fails, check sample songs
+                        if (sampleSongs[appState.currentCategory] && 
+                            sampleSongs[appState.currentCategory][appState.currentLetter] &&
+                            sampleSongs[appState.currentCategory][appState.currentLetter][nextSongId]) {
+                            const songData = sampleSongs[appState.currentCategory][appState.currentLetter][nextSongId];
+                            showSong({
+                                id: nextSongId,
+                                category: appState.currentCategory,
+                                letter: appState.currentLetter,
+                                title: songData.titleOdia,
+                                lyrics: songData.lyrics
+                            }, nextIndex);
+                        }
+                    });
+            }
+        }
+
+        // Share song function
+        function shareSong() {
+            if (!appState.currentSong) {
+                console.error("No song selected to share");
+                return;
+            }
+            
+            const song = appState.currentSong;
+            const shareText = `${song.title}\n\n${song.lyrics}\n\nShared via Bhakti Sangeet App`;
+            
+            // Check if it's a mobile device
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            if (isMobile) {
+                // For mobile devices, open WhatsApp directly
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+                window.open(whatsappUrl, '_blank');
+            } else {
+                // For desktop, show a prompt with the text and WhatsApp web link
+                const whatsappWebUrl = `https://web.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
+                
+                // Create a temporary textarea to copy from
+                const textarea = document.createElement('textarea');
+                textarea.value = shareText;
+                textarea.style.position = 'fixed';  // Prevent scrolling to bottom
+                document.body.appendChild(textarea);
+                textarea.focus();
+                textarea.select();
+                
+                try {
+                    const successful = document.execCommand('copy');
+                    if (successful) {
+                        alert('Song lyrics copied to clipboard!\n\nYou can now paste it in WhatsApp or other apps.\n\nOr open WhatsApp Web: ' + whatsappWebUrl);
+                    } else {
+                        throw new Error('Copy command failed');
+                    }
+                } catch (err) {
+                    console.error('Failed to copy text:', err);
+                    // Show the text in an alert as last resort
+                    alert('Please copy the following text to share:\n\n' + shareText + 
+                          '\n\nYou can paste this in WhatsApp or other messaging apps.');
+                } finally {
+                    document.body.removeChild(textarea);
+                }
+            }
+        }
+
+        // Load recently added songs
+        function loadRecentSongs() {
+            const container = document.getElementById('recentSongsContainer');
+            container.innerHTML = '<div style="text-align:center;padding:10px;color:rgba(255,255,255,0.7)">Loading...</div>';
+            
+            // First try Firebase
+            database.ref('songs').once('value')
+                .then(snapshot => {
+                    const songsData = snapshot.val();
+                    container.innerHTML = '';
+                    appState.recentSongs = [];
+                    
+                    if (!songsData) {
+                        // If no Firebase data, use sample songs
+                        loadSampleRecentSongs(container);
+                        return;
+                    }
+                    
+                    // Flatten the song structure and include timestamps
+                    Object.keys(songsData).forEach(category => {
+                        Object.keys(songsData[category]).forEach(letter => {
+                            Object.keys(songsData[category][letter]).forEach(songId => {
+                                const songData = songsData[category][letter][songId];
+                                const song = {
+                                    id: songId,
+                                    category: category,
+                                    letter: letter,
+                                    title: songData.titleOdia || songData.title || 'Untitled Song',
+                                    timestamp: songData.timestamp || 0
+                                };
+                                appState.recentSongs.push(song);
+                            });
+                        });
+                    });
+                    
+                    // Sort by timestamp (newest first)
+                    appState.recentSongs.sort((a, b) => b.timestamp - a.timestamp);
+                    
+                    // Show only the 5 most recent songs
+                    const recentSongsToShow = appState.recentSongs.slice(0, 5);
+                    
+                    displayRecentSongs(recentSongsToShow, container);
+                })
+                .catch(error => {
+                    console.error("Error loading recent songs from Firebase:", error);
+                    loadSampleRecentSongs(container);
+                });
+        }
+
+        // Load sample recent songs
+        function loadSampleRecentSongs(container) {
+            appState.recentSongs = [];
+            
+            Object.keys(sampleSongs).forEach(category => {
+                Object.keys(sampleSongs[category]).forEach(letter => {
+                    Object.keys(sampleSongs[category][letter]).forEach(songId => {
+                        const songData = sampleSongs[category][letter][songId];
+                        appState.recentSongs.push({
+                            id: songId,
+                            category: category,
+                            letter: letter,
+                            title: songData.titleOdia,
+                            timestamp: Date.now()
+                        });
+                    });
+                });
+            });
+            
+            // Sort by timestamp (newest first)
+            appState.recentSongs.sort((a, b) => b.timestamp - a.timestamp);
+            
+            // Show first 5 songs as "recent"
+            const recentSongsToShow = appState.recentSongs.slice(0, 5);
+            
+            displayRecentSongs(recentSongsToShow, container);
+        }
+
+        // Display recent songs
+        function displayRecentSongs(recentSongsToShow, container) {
+            if (recentSongsToShow.length === 0) {
+                container.innerHTML = '<div style="text-align:center;padding:10px;color:rgba(255,255,255,0.7)">No recent songs</div>';
+                return;
+            }
+            
+            recentSongsToShow.forEach(song => {
+                const songItem = document.createElement('div');
+                songItem.className = 'recent-song-item';
+                
+                // Format date if timestamp exists
+                const dateString = song.timestamp ? 
+                    new Date(song.timestamp).toLocaleDateString() : 
+                    'Recent';
+                    
+                songItem.innerHTML = `
+                    <div>${song.title}</div>
+                    <div class="recent-song-category">
+                        ${getCategoryName(song.category)} • ${dateString}
+                    </div>
+                `;
+                
+                songItem.addEventListener('click', () => {
+                    // Try to load from Firebase first
+                    database.ref(`songs/${song.category}/${song.letter}/${song.id}`).once('value')
+                        .then(songSnapshot => {
+                            const fullSongData = songSnapshot.val();
+                            if (fullSongData) {
+                                showSong({
+                                    id: song.id,
+                                    category: song.category,
+                                    letter: song.letter,
+                                    title: fullSongData.titleOdia || fullSongData.title || 'Untitled Song',
+                                    lyrics: fullSongData.lyrics || ''
+                                }, 0);
+                            } else {
+                                // If not in Firebase, check sample songs
+                                if (sampleSongs[song.category] && 
+                                    sampleSongs[song.category][song.letter] &&
+                                    sampleSongs[song.category][song.letter][song.id]) {
+                                    const songData = sampleSongs[song.category][song.letter][song.id];
+                                    showSong({
+                                        id: song.id,
+                                        category: song.category,
+                                        letter: song.letter,
+                                        title: songData.titleOdia,
+                                        lyrics: songData.lyrics
+                                    }, 0);
+                                }
+                            }
+                        })
+                        .catch(error => {
+                            console.error("Error loading recent song from Firebase:", error);
+                            // If Firebase fails, check sample songs
+                            if (sampleSongs[song.category] && 
+                                sampleSongs[song.category][song.letter] &&
+                                sampleSongs[song.category][song.letter][song.id]) {
+                                const songData = sampleSongs[song.category][song.letter][song.id];
+                                showSong({
+                                    id: song.id,
+                                    category: song.category,
+                                    letter: song.letter,
+                                    title: songData.titleOdia,
+                                    lyrics: songData.lyrics
+                                }, 0);
+                            }
+                        });
+                });
+                container.appendChild(songItem);
+            });
+        }
+
+        // Load QR code for support
+        function loadQrCode() {
+            database.ref('support/qrCodeUrl').once('value')
+                .then(snapshot => {
+                    const url = snapshot.val();
+                    if (url) {
+                        appState.qrCodeUrl = url;
+                        document.getElementById('qrCodeImage').src = url;
+                    }
+                })
+                .catch(error => {
+                    console.error("Error loading QR code:", error);
+                });
+        }
+
+        // Load notices (without edit/delete options)
+        function loadNotices() {
+            const noticeContainer = document.getElementById('noticeContainer');
+            noticeContainer.innerHTML = '<div class="loading-spinner"></div>';
+            
+            database.ref('notices').once('value')
+                .then(snapshot => {
+                    const notices = snapshot.val();
+                    noticeContainer.innerHTML = '';
+                    appState.notices = [];
+                    
+                    if (!notices) {
+                        noticeContainer.innerHTML = '<div style="text-align:center;padding:40px">No notices found</div>';
+                        return;
+                    }
+                    
+                    // Convert to array if it's an object
+                    const noticesArray = [];
+                    Object.keys(notices).forEach(key => {
+                        noticesArray.push({
+                            id: key,
+                            ...notices[key]
+                        });
+                    });
+                    
+                    // Sort by timestamp (newest first)
+                    noticesArray.sort((a, b) => b.timestamp - a.timestamp);
+                    
+                    appState.notices = noticesArray;
+                    
+                    if (noticesArray.length === 0) {
+                        noticeContainer.innerHTML = '<div style="text-align:center;padding:40px">No notices found</div>';
+                        return;
+                    }
+                    
+                    noticesArray.forEach(notice => {
+                        const noticeItem = document.createElement('div');
+                        noticeItem.className = 'notice-item';
+                        
+                        noticeItem.innerHTML = `
+                            <div class="notice-title">${notice.title}</div>
+                            <div class="notice-date">${new Date(notice.timestamp).toLocaleDateString()}</div>
+                            ${notice.imageUrl ? `<img src="${notice.imageUrl}" alt="Notice Image" class="notice-image" onerror="this.style.display='none'">` : ''}
+                            <div class="notice-content">${notice.content}</div>
+                            ${notice.linkUrl ? `<a href="${notice.linkUrl}" target="_blank" class="notice-link">Read more →</a>` : ''}
+                        `;
+                        noticeContainer.appendChild(noticeItem);
+                    });
+                })
+                .catch(error => {
+                    noticeContainer.innerHTML = '<div style="text-align:center;padding:40px">Error loading notices</div>';
+                    console.error("Error loading notices:", error);
+                });
+        }
+
+        // Load admin notices for management (with edit/delete options)
+        function loadAdminNotices() {
+            const container = document.getElementById('adminNoticesList');
+            container.innerHTML = '<div class="loading-spinner"></div>';
+            
+            database.ref('notices').once('value')
+                .then(snapshot => {
+                    const notices = snapshot.val();
+                    container.innerHTML = '';
+                    
+                    if (!notices) {
+                        container.innerHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.7)">No notices found</div>';
+                        return;
+                    }
+                    
+                    // Convert to array if it's an object
+                    const noticesArray = [];
+                    Object.keys(notices).forEach(key => {
+                        noticesArray.push({
+                            id: key,
+                            ...notices[key]
+                        });
+                    });
+                    
+                    // Sort by timestamp (newest first)
+                    noticesArray.sort((a, b) => b.timestamp - a.timestamp);
+                    
+                    if (noticesArray.length === 0) {
+                        container.innerHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.7)">No notices found</div>';
+                        return;
+                    }
+                    
+                    noticesArray.forEach(notice => {
+                        const noticeItem = document.createElement('div');
+                        noticeItem.className = 'admin-song-item';
+                        noticeItem.innerHTML = `
+                            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                                <div style="flex: 1;">
+                                    <div style="font-weight:600">${notice.title}</div>
+                                    <div style="font-size:12px;color:rgba(255,255,255,0.7)">
+                                        ${new Date(notice.timestamp).toLocaleDateString()}
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 5px;">
+                                    <button class="small-btn" style="background: #3498db; color: white;" onclick="editNotice('${notice.id}')">Edit</button>
+                                    <button class="small-btn" style="background: #e74c3c; color: white;" onclick="deleteNotice('${notice.id}')">Delete</button>
+                                </div>
+                            </div>
+                        `;
+                        container.appendChild(noticeItem);
+                    });
+                })
+                .catch(error => {
+                    container.innerHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.7)">Error loading notices</div>';
+                    console.error("Error loading admin notices:", error);
+                });
+        }
+
+        // Edit notice function
+        function editNotice(noticeId) {
+            database.ref(`notices/${noticeId}`).once('value')
+                .then(snapshot => {
+                    const notice = snapshot.val();
+                    if (notice) {
+                        // Load notice data into form
+                        document.getElementById('newNoticeTitle').value = notice.title;
+                        document.getElementById('newNoticeContent').value = notice.content || '';
+                        document.getElementById('newNoticeLinkUrl').value = notice.linkUrl || '';
+                        document.getElementById('newNoticeImageUrl').value = notice.imageUrl || '';
+                        document.getElementById('currentNoticeId').value = noticeId;
+                        
+                        // Show image preview
+                        const preview = document.getElementById('noticeImagePreview');
+                        if (notice.imageUrl) {
+                            preview.src = notice.imageUrl;
+                            preview.style.display = 'block';
+                        } else {
+                            preview.style.display = 'none';
+                        }
+                        
+                        // Show update button
+                        document.getElementById('addNoticeBtn').style.display = 'none';
+                        document.getElementById('updateNoticeBtn').style.display = 'inline-block';
+                        document.getElementById('cancelNoticeBtn').style.display = 'inline-block';
+                    }
+                })
+                .catch(error => {
+                    console.error("Error loading notice for edit:", error);
+                    alert('Error loading notice for editing');
+                });
+        }
+
+        // Delete notice function
+        function deleteNotice(noticeId) {
+            if (confirm('Are you sure you want to delete this notice? This action cannot be undone.')) {
+                database.ref(`notices/${noticeId}`).remove()
+                    .then(() => {
+                        alert('Notice deleted successfully!');
+                        loadAdminNotices();
+                        loadNotices(); // Refresh public notice view
+                    })
+                    .catch(error => {
+                        console.error("Error deleting notice:", error);
+                        alert('Error deleting notice');
+                    });
+            }
+        }
+        
+        // Load devotion
+        function loadDevotion() {
+            const container = document.getElementById('devotionContainer');
+            container.innerHTML = '<div class="loading-spinner"></div>';
+            
+            // Get today's date in YYYY-MM-DD format
+            const today = new Date();
+            const todayString = today.toISOString().split('T')[0];
+            
+            database.ref('devotion').orderByChild('date').equalTo(todayString).once('value')
+                .then(snapshot => {
+                    const devotionData = snapshot.val();
+                    container.innerHTML = '';
+                    
+                    if (!devotionData) {
+                        // If no devotion for today, show a message
+                        container.innerHTML = `
+                            <div class="devotion-item">
+                                <div class="devotion-title">No devotion for today</div>
+                                <div class="devotion-date">${today.toDateString()}</div>
+                                <div class="devotion-content">Check back later or ask the admin to add today's devotion.</div>
+                            </div>
+                        `;
+                        return;
+                    }
+                    
+                    // Get the first devotion (there should be only one per day)
+                    const devotionId = Object.keys(devotionData)[0];
+                    const devotion = devotionData[devotionId];
+                    
+                    appState.devotion = devotion;
+                    
+                    container.innerHTML = `
+                        <div class="devotion-item">
+                            <div class="devotion-title">${devotion.title}</div>
+                            <div class="devotion-date">${new Date(devotion.date).toDateString()}</div>
+                            <div class="devotion-content">${devotion.content}</div>
+                            ${devotion.verse ? `<div class="devotion-verse">${devotion.verse}</div>` : ''}
+                        </div>
+                    `;
+                })
+                .catch(error => {
+                    container.innerHTML = '<div style="text-align:center;padding:40px">Error loading devotion</div>';
+                    console.error("Error loading devotion:", error);
+                });
+        }
+        
+        // Save devotion
+        function saveDevotion() {
+            const title = document.getElementById('devotionTitle').value;
+            const content = document.getElementById('devotionContent').value;
+            const verse = document.getElementById('devotionVerse').value;
+            
+            if (!title || !content) {
+                alert('Please fill all required fields');
+                return;
+            }
+            
+            // Get today's date in YYYY-MM-DD format
+            const today = new Date();
+            const todayString = today.toISOString().split('T')[0];
+            
+            const devotionData = {
+                title: title,
+                content: content,
+                verse: verse || '',
+                date: todayString,
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            };
+            
+            // First check if there's already a devotion for today
+            database.ref('devotion').orderByChild('date').equalTo(todayString).once('value')
+                .then(snapshot => {
+                    if (snapshot.exists()) {
+                        // Update existing devotion
+                        const devotionId = Object.keys(snapshot.val())[0];
+                        return database.ref(`devotion/${devotionId}`).update(devotionData);
+                    } else {
+                        // Add new devotion
+                        return database.ref('devotion').push(devotionData);
+                    }
+                })
+                .then(() => {
+                    alert('Devotion saved successfully!');
+                    // Clear form
+                    document.getElementById('devotionTitle').value = '';
+                    document.getElementById('devotionContent').value = '';
+                    document.getElementById('devotionVerse').value = '';
+                    
+                    // Reload devotion
+                    loadDevotion();
+                })
+                .catch(error => {
+                    console.error("Error saving devotion:", error);
+                    alert('Error saving devotion');
+                });
+        }
+        
+       // Load social media links
+function loadSocialMedia() {
+    const container = document.getElementById('socialMediaContainer');
+    container.innerHTML = '<div class="loading-spinner"></div>';
+    
+    database.ref('socialMedia').once('value')
+        .then(snapshot => {
+            const socialMediaData = snapshot.val();
+            container.innerHTML = '';
+            appState.socialMedia = [];
+            
+            if (!socialMediaData) {
+                // If no data in Firebase, show default links
+                container.innerHTML = `
+                    <div class="social-media-item">
+                        <div class="social-icon">📘</div>
+                        <div class="social-details">
+                            <div class="social-name">Facebook</div>
+                            <a href="https://www.facebook.com" target="_blank" class="social-link">https://www.facebook.com</a>
+                        </div>
+                    </div>
+                    <div class="social-media-item">
+                        <div class="social-icon">▶️</div>
+                        <div class="social-details">
+                            <div class="social-name">YouTube</div>
+                            <a href="https://www.youtube.com" target="_blank" class="social-link">https://www.youtube.com</a>
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+            
+            // Convert to array if it's an object
+            const socialMediaArray = [];
+            Object.keys(socialMediaData).forEach(key => {
+                socialMediaArray.push({
+                    id: key,
+                    ...socialMediaData[key]
+                });
+            });
+            
+            // Sort by timestamp (newest first)
+            socialMediaArray.sort((a, b) => b.timestamp - a.timestamp);
+            
+            appState.socialMedia = socialMediaArray;
+            
+            if (socialMediaArray.length === 0) {
+                container.innerHTML = '<div style="text-align:center;padding:40px">No social media links found</div>';
+                return;
+            }
+            
+            socialMediaArray.forEach(social => {
+                const socialItem = document.createElement('div');
+                socialItem.className = 'social-media-item';
+                socialItem.innerHTML = `
+                    <div class="social-icon">${social.icon || '🌐'}</div>
+                    <div class="social-details">
+                        <div class="social-name">${social.name}</div>
+                        <a href="${social.url}" target="_blank" class="social-link">${social.url}</a>
+                    </div>
+                `;
+                container.appendChild(socialItem);
+            });
+        })
+        .catch(error => {
+            console.error("Error loading social media:", error);
+            // If error occurs, show default links
+            container.innerHTML = `
+                <div class="social-media-item">
+                    <div class="social-icon">📘</div>
+                    <div class="social-details">
+                        <div class="social-name">Facebook</div>
+                        <a href="https://www.facebook.com" target="_blank" class="social-link">https://www.facebook.com</a>
+                    </div>
+                </div>
+                <div class="social-media-item">
+                    <div class="social-icon">▶️</div>
+                    <div class="social-details">
+                        <div class="social-name">YouTube</div>
+                        <a href="https://www.youtube.com" target="_blank" class="social-link">https://www.youtube.com</a>
+                    </div>
+                </div>
+            `;
+        });
+}
+        
+        // Load admin social media links
+        function loadAdminSocialMedia() {
+            const container = document.getElementById('adminSocialMediaList');
+            container.innerHTML = '<div class="loading-spinner"></div>';
+            
+            database.ref('socialMedia').once('value')
+                .then(snapshot => {
+                    const socialMediaData = snapshot.val();
+                    container.innerHTML = '';
+                    
+                    if (!socialMediaData) {
+                        container.innerHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.7)">No social media links found</div>';
+                        return;
+                    }
+                    
+                    // Convert to array if it's an object
+                    const socialMediaArray = [];
+                    Object.keys(socialMediaData).forEach(key => {
+                        socialMediaArray.push({
+                            id: key,
+                            ...socialMediaData[key]
+                        });
+                    });
+                    
+                    // Sort by timestamp (newest first)
+                    socialMediaArray.sort((a, b) => b.timestamp - a.timestamp);
+                    
+                    if (socialMediaArray.length === 0) {
+                        container.innerHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.7)">No social media links found</div>';
+                        return;
+                    }
+                    
+                    socialMediaArray.forEach(social => {
+                        const socialItem = document.createElement('div');
+                        socialItem.className = 'admin-song-item';
+                        socialItem.innerHTML = `
+                            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                                <div style="flex: 1;">
+                                    <div style="font-weight:600">${social.name}</div>
+                                    <div style="font-size:12px;color:rgba(255,255,255,0.7)">
+                                        ${social.url}
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 5px;">
+                                    <button class="small-btn" style="background: #3498db; color: white;" onclick="editSocialMedia('${social.id}')">Edit</button>
+                                    <button class="small-btn" style="background: #e74c3c; color: white;" onclick="deleteSocialMedia('${social.id}')">Delete</button>
+                                </div>
+                            </div>
+                        `;
+                        container.appendChild(socialItem);
+                    });
+                })
+                .catch(error => {
+                    container.innerHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.7)">Error loading social media</div>';
+                    console.error("Error loading admin social media:", error);
+                });
+        }
+        
+        // Edit social media function
+        function editSocialMedia(socialId) {
+            database.ref(`socialMedia/${socialId}`).once('value')
+                .then(snapshot => {
+                    const social = snapshot.val();
+                    if (social) {
+                        // Load social media data into form
+                        document.getElementById('socialMediaName').value = social.name;
+                        document.getElementById('socialMediaUrl').value = social.url;
+                        document.getElementById('socialMediaIcon').value = social.icon || '';
+                        document.getElementById('currentSocialMediaId').value = socialId;
+                        
+                        // Show update button
+                        document.getElementById('addSocialMediaBtn').style.display = 'none';
+                        document.getElementById('updateSocialMediaBtn').style.display = 'inline-block';
+                        document.getElementById('deleteSocialMediaBtn').style.display = 'inline-block';
+                    }
+                })
+                .catch(error => {
+                    console.error("Error loading social media for edit:", error);
+                    alert('Error loading social media for editing');
+                });
+        }
+        
+        // Add social media
+        function addSocialMedia() {
+            const name = document.getElementById('socialMediaName').value;
+            const url = document.getElementById('socialMediaUrl').value;
+            const icon = document.getElementById('socialMediaIcon').value;
+            
+            if (!name || !url) {
+                alert('Please fill all required fields');
+                return;
+            }
+            
+            // Validate URL
+            try {
+                new URL(url);
+            } catch (e) {
+                alert('Please enter a valid URL (include http:// or https://)');
+                return;
+            }
+            
+            const socialData = {
+                name: name,
+                url: url,
+                icon: icon || '🌐',
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            };
+            
+            database.ref('socialMedia').push(socialData)
+                .then(() => {
+                    alert('Social media link added successfully!');
+                    // Clear form
+                    document.getElementById('socialMediaName').value = '';
+                    document.getElementById('socialMediaUrl').value = '';
+                    document.getElementById('socialMediaIcon').value = '';
+                    
+                    // Reload social media
+                    loadAdminSocialMedia();
+                    loadSocialMedia();
+                })
+                .catch(error => {
+                    console.error("Error adding social media:", error);
+                    alert('Error adding social media');
+                });
+        }
+        
+        // Update social media
+        function updateSocialMedia() {
+            const socialId = document.getElementById('currentSocialMediaId').value;
+            const name = document.getElementById('socialMediaName').value;
+            const url = document.getElementById('socialMediaUrl').value;
+            const icon = document.getElementById('socialMediaIcon').value;
+            
+            if (!socialId || !name || !url) {
+                alert('Please select a social media to update');
+                return;
+            }
+            
+            // Validate URL
+            try {
+                new URL(url);
+            } catch (e) {
+                alert('Please enter a valid URL (include http:// or https://)');
+                return;
+            }
+            
+            const socialData = {
+                name: name,
+                url: url,
+                icon: icon || '🌐',
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            };
+            
+            database.ref(`socialMedia/${socialId}`).update(socialData)
+                .then(() => {
+                    alert('Social media link updated successfully!');
+                    // Clear form
+                    document.getElementById('socialMediaName').value = '';
+                    document.getElementById('socialMediaUrl').value = '';
+                    document.getElementById('socialMediaIcon').value = '';
+                    document.getElementById('currentSocialMediaId').value = '';
+                    
+                    // Reset buttons
+                    document.getElementById('addSocialMediaBtn').style.display = 'inline-block';
+                    document.getElementById('updateSocialMediaBtn').style.display = 'none';
+                    document.getElementById('deleteSocialMediaBtn').style.display = 'none';
+                    
+                    // Reload social media
+                    loadAdminSocialMedia();
+                    loadSocialMedia();
+                })
+                .catch(error => {
+                    console.error("Error updating social media:", error);
+                    alert('Error updating social media');
+                });
+        }
+        
+        // Delete social media
+        function deleteSocialMedia(socialId) {
+            if (confirm('Are you sure you want to delete this social media link? This action cannot be undone.')) {
+                database.ref(`socialMedia/${socialId}`).remove()
+                    .then(() => {
+                        alert('Social media link deleted successfully!');
+                        // Clear form
+                        document.getElementById('socialMediaName').value = '';
+                        document.getElementById('socialMediaUrl').value = '';
+                        document.getElementById('socialMediaIcon').value = '';
+                        document.getElementById('currentSocialMediaId').value = '';
+                        
+                        // Reset buttons
+                        document.getElementById('addSocialMediaBtn').style.display = 'inline-block';
+                        document.getElementById('updateSocialMediaBtn').style.display = 'none';
+                        document.getElementById('deleteSocialMediaBtn').style.display = 'none';
+                        
+                        // Reload social media
+                        loadAdminSocialMedia();
+                        loadSocialMedia();
+                    })
+                    .catch(error => {
+                        console.error("Error deleting social media:", error);
+                        alert('Error deleting social media');
+                    });
+            }
+        }
+
+        // Admin functions
+        function loadAdminSongs() {
+            const container = document.getElementById('adminSongList');
+            container.innerHTML = '<div class="loading-spinner"></div>';
+            
+            database.ref('songs').once('value')
+                .then(snapshot => {
+                    const songsData = snapshot.val();
+                    container.innerHTML = '';
+                    appState.adminSongs = [];
+                    
+                    if (!songsData) {
+                        container.innerHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.7)">No songs found</div>';
+                        return;
+                    }
+                    
+                    // Flatten the song structure
+                    Object.keys(songsData).forEach(category => {
+                        Object.keys(songsData[category]).forEach(letter => {
+                            Object.keys(songsData[category][letter]).forEach(songId => {
+                                const songData = songsData[category][letter][songId];
+                                const song = {
+                                    id: songId,
+                                    category: category,
+                                    letter: letter,
+                                    title: songData.titleOdia || songData.title || 'Untitled Song',
+                                    titleOdia: songData.titleOdia || songData.title || '',
+                                    titleEnglish: songData.titleEnglish || '',
+                                    lyrics: songData.lyrics || '',
+                                    timestamp: songData.timestamp || 0
+                                };
+                                appState.adminSongs.push(song);
+                                
+                                const songItem = document.createElement('div');
+                                songItem.className = 'admin-song-item';
+                                songItem.innerHTML = `
+                                    <div style="font-weight:600">${song.title}</div>
+                                    <div style="font-size:12px;color:rgba(255,255,255,0.7)">
+                                        ${getCategoryName(category)} - ${letter}
+                                    </div>
+                                `;
+                                songItem.addEventListener('click', () => {
+                                    // Remove active class from all items
+                                    document.querySelectorAll('.admin-song-item').forEach(item => {
+                                        item.classList.remove('active');
+                                    });
+                                    // Add active class to clicked item
+                                    songItem.classList.add('active');
+                                    
+                                    // Load song data into form
+                                    document.getElementById('songCategory').value = song.category;
+                                    document.getElementById('songLetter').value = song.letter;
+                                    document.getElementById('songTitleOdia').value = song.titleOdia || song.title;
+                                    document.getElementById('songTitleEnglish').value = song.titleEnglish || '';
+                                    document.getElementById('songLyricsAdmin').value = song.lyrics;
+                                    document.getElementById('songId').value = song.id;
+                                    
+                                    // Enable update and delete buttons
+                                    document.getElementById('updateSongBtn').disabled = false;
+                                    document.getElementById('deleteSongBtn').disabled = false;
+                                    document.getElementById('saveSongBtn').disabled = true;
+                                });
+                                container.appendChild(songItem);
+                            });
+                        });
+                    });
+                    
+                    // Also load QR code and notices for admin
+                    loadQrCode();
+                    loadAdminNotices();
+                    loadAdminSocialMedia();
+                    loadPrivacyPolicy();
+                })
+                .catch(error => {
+                    container.innerHTML = '<div style="text-align:center;padding:20px;color:rgba(255,255,255,0.7)">Error loading songs</div>';
+                    console.error("Error loading admin songs:", error);
+                });
+        }
+
+        function saveSong() {
+            const category = document.getElementById('songCategory').value;
+            const letter = document.getElementById('songLetter').value;
+            const titleOdia = document.getElementById('songTitleOdia').value;
+            const titleEnglish = document.getElementById('songTitleEnglish').value;
+            const lyrics = document.getElementById('songLyricsAdmin').value;
+            
+            if (!category || !letter || !titleOdia || !lyrics) {
+                alert('Please fill all required fields');
+                return;
+            }
+            
+            // Check for duplicate song (same title and lyrics in the same category and letter)
+            const isDuplicate = appState.adminSongs.some(song => {
+                // Normalize strings for comparison (trim and lowercase)
+                const existingTitle = (song.titleOdia || song.title || '').trim().toLowerCase();
+                const existingLyrics = (song.lyrics || '').trim().toLowerCase();
+                const newTitle = titleOdia.trim().toLowerCase();
+                const newLyrics = lyrics.trim().toLowerCase();
+                
+                return song.category === category && 
+                       song.letter === letter && 
+                       existingTitle === newTitle && 
+                       existingLyrics === newLyrics;
+            });
+            
+            if (isDuplicate) {
+                alert('This song already exists in the selected category and letter with the same title and lyrics.');
+                return;
+            }
+            
+            const songData = {
+                titleOdia: titleOdia,
+                titleEnglish: titleEnglish || '',
+                lyrics: lyrics,
+                category: category,
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            };
+            
+            // Generate a new song ID
+            const newSongId = database.ref().child('songs').child(category).child(letter).push().key;
+            
+            const updates = {};
+            updates[`songs/${category}/${letter}/${newSongId}`] = songData;
+            
+            database.ref().update(updates)
+                .then(() => {
+                    alert('Song saved successfully!');
+                    clearAdminForm();
+                    loadAdminSongs();
+                    loadRecentSongs();
+                })
+                .catch(error => {
+                    console.error("Error saving song:", error);
+                    alert('Error saving song');
+                });
+        }
+
+        function updateSong() {
+            const songId = document.getElementById('songId').value;
+            const category = document.getElementById('songCategory').value;
+            const letter = document.getElementById('songLetter').value;
+            const titleOdia = document.getElementById('songTitleOdia').value;
+            const titleEnglish = document.getElementById('songTitleEnglish').value;
+            const lyrics = document.getElementById('songLyricsAdmin').value;
+            
+            if (!songId || !category || !letter || !titleOdia || !lyrics) {
+                alert('Please select a song to update');
+                return;
+            }
+            
+            const songData = {
+                titleOdia: titleOdia,
+                titleEnglish: titleEnglish || '',
+                lyrics: lyrics,
+                category: category,
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            };
+            
+            database.ref(`songs/${category}/${letter}/${songId}`).update(songData)
+                .then(() => {
+                    alert('Song updated successfully!');
+                    clearAdminForm();
+                    loadAdminSongs();
+                    loadRecentSongs();
+                })
+                .catch(error => {
+                    console.error("Error updating song:", error);
+                    alert('Error updating song');
+                });
+        }
+
+        function deleteSong() {
+            const songId = document.getElementById('songId').value;
+            const category = document.getElementById('songCategory').value;
+            const letter = document.getElementById('songLetter').value;
+            
+            if (!songId || !category || !letter) {
+                alert('Please select a song to delete');
+                return;
+            }
+            
+            if (confirm('Are you sure you want to delete this song?')) {
+                database.ref(`songs/${category}/${letter}/${songId}`).remove()
+                    .then(() => {
+                        alert('Song deleted successfully!');
+                        clearAdminForm();
+                        loadAdminSongs();
+                        loadRecentSongs();
+                    })
+                    .catch(error => {
+                        console.error("Error deleting song:", error);
+                        alert('Error deleting song');
+                    });
+            }
+        }
+
+        function updateQrCode() {
+            const newUrl = document.getElementById('qrCodeUrl').value;
+            
+            if (!newUrl) {
+                alert('Please enter a valid URL for the QR code image');
+                return;
+            }
+            
+            database.ref('support/qrCodeUrl').set(newUrl)
+                .then(() => {
+                    alert('QR code updated successfully!');
+                    appState.qrCodeUrl = newUrl;
+                    document.getElementById('qrCodeImage').src = newUrl;
+                })
+                .catch(error => {
+                    console.error("Error updating QR code:", error);
+                    alert('Error updating QR code');
+                });
+        }
+
+        function addNotice() {
+            const title = document.getElementById('newNoticeTitle').value;
+            const content = document.getElementById('newNoticeContent').value;
+            const linkUrl = document.getElementById('newNoticeLinkUrl').value;
+            const imageUrl = document.getElementById('newNoticeImageUrl').value;
+            
+            if (!title) {
+                alert('Please enter a title for the notice');
+                return;
+            }
+            
+            // Validate link URL if provided
+            if (linkUrl && !linkUrl.startsWith('http://') && !linkUrl.startsWith('https://')) {
+                alert('Please enter a valid URL (include http:// or https://)');
+                return;
+            }
+            
+            const noticeData = {
+                title: title,
+                content: content || '',
+                linkUrl: linkUrl || '',
+                imageUrl: imageUrl || '',
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            };
+            
+            database.ref('notices').push(noticeData)
+                .then(() => {
+                    alert('Notice added successfully!');
+                    // Clear form
+                    document.getElementById('newNoticeTitle').value = '';
+                    document.getElementById('newNoticeContent').value = '';
+                    document.getElementById('newNoticeLinkUrl').value = '';
+                    document.getElementById('newNoticeImageUrl').value = '';
+                    document.getElementById('noticeImagePreview').style.display = 'none';
+                    
+                    // Reload notices
+                    loadAdminNotices();
+                    loadNotices();
+                })
+                .catch(error => {
+                    console.error("Error adding notice:", error);
+                    alert('Error adding notice');
+                });
+        }
+
+        function updateNotice() {
+            const noticeId = document.getElementById('currentNoticeId').value;
+            const title = document.getElementById('newNoticeTitle').value;
+            const content = document.getElementById('newNoticeContent').value;
+            const linkUrl = document.getElementById('newNoticeLinkUrl').value;
+            const imageUrl = document.getElementById('newNoticeImageUrl').value;
+            
+            if (!noticeId || !title) {
+                alert('Please select a notice to update');
+                return;
+            }
+            
+            // Validate link URL if provided
+            if (linkUrl && !linkUrl.startsWith('http://') && !linkUrl.startsWith('https://')) {
+                alert('Please enter a valid URL (include http:// or https://)');
+                return;
+            }
+            
+            const noticeData = {
+                title: title,
+                content: content || '',
+                linkUrl: linkUrl || '',
+                imageUrl: imageUrl || '',
+                timestamp: firebase.database.ServerValue.TIMESTAMP
+            };
+            
+            database.ref(`notices/${noticeId}`).update(noticeData)
+                .then(() => {
+                    alert('Notice updated successfully!');
+                    // Clear form
+                    document.getElementById('newNoticeTitle').value = '';
+                    document.getElementById('newNoticeContent').value = '';
+                    document.getElementById('newNoticeLinkUrl').value = '';
+                    document.getElementById('newNoticeImageUrl').value = '';
+                    document.getElementById('currentNoticeId').value = '';
+                    document.getElementById('noticeImagePreview').style.display = 'none';
+                    
+                    // Reset buttons
+                    document.getElementById('addNoticeBtn').style.display = 'inline-block';
+                    document.getElementById('updateNoticeBtn').style.display = 'none';
+                    document.getElementById('cancelNoticeBtn').style.display = 'none';
+                    
+                    // Reload notices
+                    loadAdminNotices();
+                    loadNotices();
+                })
+                .catch(error => {
+                    console.error("Error updating notice:", error);
+                    alert('Error updating notice');
+                });
+        }
+
+        function cancelNoticeEdit() {
+            document.getElementById('newNoticeTitle').value = '';
+            document.getElementById('newNoticeContent').value = '';
+            document.getElementById('newNoticeLinkUrl').value = '';
+            document.getElementById('newNoticeImageUrl').value = '';
+            document.getElementById('currentNoticeId').value = '';
+            document.getElementById('noticeImagePreview').style.display = 'none';
+            
+            // Reset buttons
+            document.getElementById('addNoticeBtn').style.display = 'inline-block';
+            document.getElementById('updateNoticeBtn').style.display = 'none';
+            document.getElementById('cancelNoticeBtn').style.display = 'none';
+        }
+        
+        // Privacy policy functions
+        function loadPrivacyPolicy() {
+            database.ref('privacyPolicy/content').once('value')
+                .then(snapshot => {
+                    const content = snapshot.val();
+                    appState.privacyPolicy = content || '';
+                    document.getElementById('privacyPolicyContent').value = appState.privacyPolicy;
+                })
+                .catch(error => {
+                    console.error("Error loading privacy policy:", error);
+                });
+        }
+
+        function loadPrivacyPolicyScreen() {
+            const container = document.getElementById('privacyContent');
+            container.innerHTML = '<div class="loading-spinner"></div>';
+            
+            database.ref('privacyPolicy/content').once('value')
+                .then(snapshot => {
+                    const content = snapshot.val();
+                    container.innerHTML = `
+                        <h3 style="text-align:center;margin-bottom:15px;">ଗୋପନୀୟତା ନୀତି</h3>
+                        <p>${content || 'Privacy policy not available.'}</p>
+                    `;
+                })
+                .catch(error => {
+                    container.innerHTML = '<div style="text-align:center;padding:40px">Error loading privacy policy</div>';
+                });
+        }
+
+        function savePrivacyPolicy() {
+            const content = document.getElementById('privacyPolicyContent').value;
+            
+            if (!content) {
+                alert('Please enter privacy policy content');
+                return;
+            }
+            
+            database.ref('privacyPolicy/content').set(content)
+                .then(() => {
+                    alert('Privacy policy saved successfully!');
+                    appState.privacyPolicy = content;
+                })
+                .catch(error => {
+                    console.error("Error saving privacy policy:", error);
+                    alert('Error saving privacy policy');
+                });
+        }
+
+        function clearAdminForm() {
+            document.getElementById('songForm').reset();
+            document.getElementById('songId').value = '';
+            document.getElementById('updateSongBtn').disabled = true;
+            document.getElementById('deleteSongBtn').disabled = true;
+            document.getElementById('saveSongBtn').disabled = false;
+            
+            // Remove active class from all song items
+            document.querySelectorAll('.admin-song-item').forEach(item => {
+                item.classList.remove('active');
+            });
+        }
+
+        function adminLogin(email, password) {
+            auth.signInWithEmailAndPassword(email, password)
+                .then((userCredential) => {
+                    // Signed in
+                    appState.isAdmin = true;
+                    showScreen(screens.admin);
+                    loadAdminSongs();
+                })
+                .catch((error) => {
+                    console.error("Login error:", error);
+                    alert('Login failed: ' + error.message);
+                });
+        }
+
+        function adminLogout() {
+            auth.signOut().then(() => {
+                appState.isAdmin = false;
+                showScreen(screens.home);
+                clearAdminForm();
+            }).catch((error) => {
+                console.error("Logout error:", error);
+            });
+        }
+
+        // Initialize the app
+        function initializeApp() {
+            // Set daily verse
+            updateDailyVerse();
+            
+            // Load recent songs and notices
+            loadRecentSongs();
+            loadQrCode();
+            loadNotices();
+            loadDevotion();
+            loadSocialMedia();
+            loadPrivacyPolicyScreen();
+            
+            // Menu button
+            document.getElementById('menuBtn').addEventListener('click', toggleSidebar);
+            
+            // Sidebar back button
+            document.getElementById('sidebarBackBtn').addEventListener('click', function() {
+                document.getElementById('sidebar').classList.remove('open');
+            });
+            
+            // Sidebar menu items
+            document.querySelectorAll('.sidebar .menu-item').forEach(item => {
+                if (item.getAttribute('data-category')) {
+                    item.addEventListener('click', function() {
+                        loadCategoryIndex(this.getAttribute('data-category'));
+                    });
+                } else if (item.getAttribute('data-screen')) {
+                    item.addEventListener('click', function() {
+                        const screen = this.getAttribute('data-screen');
+                        if (screen === 'admin' && !appState.isAdmin) {
+                            showScreen(screens.adminLogin);
+                        } else if (screen === 'all-songs') {
+                            loadAllSongs();
+                        } else if (screen === 'privacy') {
+                            loadPrivacyPolicyScreen();
+                            showScreen(screens[screen]);
+                        } else if (screen === 'devotion') {
+                            loadDevotion();
+                            showScreen(screens[screen]);
+                        } else if (screen === 'social-media') {
+                            loadSocialMedia();
+                            showScreen(screens[screen]);
+                        } else {
+                            showScreen(screens[screen]);
+                        }
+                        document.getElementById('sidebar').classList.remove('open');
+                    });
+                }
+            });
+            
+            // Language buttons
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    if (this.getAttribute('data-screen')) {
+                        if (this.getAttribute('data-screen') === 'all-songs') {
+                            loadAllSongs();
+                        }
+                    } else {
+                        loadCategoryIndex(this.getAttribute('data-category'));
+                    }
+                });
+            });
+            
+            // Back buttons
+            document.getElementById('backBtn').addEventListener('click', () => {
+                showScreen(screens.home);
+            });
+            
+            document.getElementById('backFromAllSongsBtn').addEventListener('click', () => {
+                showScreen(screens.home);
+            });
+            
+            document.getElementById('backToIndexBtn').addEventListener('click', () => {
+                showScreen(screens.index);
+            });
+            
+            document.getElementById('backToSongListBtn').addEventListener('click', () => {
+                showScreen(screens.songList);
+            });
+            
+            document.getElementById('backFromPrivacyBtn').addEventListener('click', () => {
+                showScreen(screens.home);
+            });
+            
+            document.getElementById('backFromSupportBtn').addEventListener('click', () => {
+                showScreen(screens.home);
+            });
+            
+            document.getElementById('backFromNoticeBtn').addEventListener('click', () => {
+                showScreen(screens.home);
+            });
+            
+            document.getElementById('backFromDevotionBtn').addEventListener('click', () => {
+                showScreen(screens.home);
+            });
+            
+            document.getElementById('backFromSocialMediaBtn').addEventListener('click', () => {
+                showScreen(screens.home);
+            });
+            
+            document.getElementById('backFromAdminBtn').addEventListener('click', () => {
+                showScreen(screens.home);
+            });
+            
+            document.getElementById('backFromAdminLoginBtn').addEventListener('click', () => {
+                showScreen(screens.home);
+            });
+            
+            // Home button
+            document.getElementById('homeActionBtn').addEventListener('click', () => {
+                showScreen(screens.home);
+            });
+            
+            // Back button in lyrics screen
+            document.getElementById('backActionBtn').addEventListener('click', () => {
+                showScreen(screens.songList);
+            });
+            
+            // Share button
+            document.getElementById('shareBtn').addEventListener('click', shareSong);
+            
+            // Navigation buttons
+            document.getElementById('prevSongBtn').addEventListener('click', navigateToPreviousSong);
+            document.getElementById('nextSongBtn').addEventListener('click', navigateToNextSong);
+            
+            // Bookmark button - Fixed version
+            document.getElementById('bookmarkBtn').addEventListener('click', function() {
+                if (!appState.currentSong) return;
+                
+                // Ensure the song has all required properties
+                const songToBookmark = {
+                    id: appState.currentSong.id || `${appState.currentCategory}-${appState.currentLetter}-${Date.now()}`,
+                    category: appState.currentCategory,
+                    letter: appState.currentLetter,
+                    title: appState.currentSong.title,
+                    lyrics: appState.currentSong.lyrics
+                };
+                
+                const index = appState.bookmarkedSongs.findIndex(s => s.id === songToBookmark.id);
+                
+                if (index === -1) {
+                    // Add to bookmarks
+                    appState.bookmarkedSongs.push(songToBookmark);
+                    this.textContent = 'Bookmarked';
+                    document.getElementById('bookmarkActionBtn').textContent = '🔖';
+                    alert('Song bookmarked!');
+                } else {
+                    // Remove from bookmarks
+                    appState.bookmarkedSongs.splice(index, 1);
+                    this.textContent = 'Bookmark';
+                    document.getElementById('bookmarkActionBtn').textContent = '📖';
+                    alert('Bookmark removed!');
+                }
+                
+                localStorage.setItem('bookmarkedSongs', JSON.stringify(appState.bookmarkedSongs));
+            });
+            
+            // Bookmark icon in header - Fixed version
+            document.getElementById('bookmarkBtnIcon').addEventListener('click', () => {
+                // Show bookmarked songs
+                const container = document.getElementById('songListContainer');
+                container.innerHTML = '';
+                
+                if (appState.bookmarkedSongs.length === 0) {
+                    container.innerHTML = '<div style="text-align:center;padding:40px">No bookmarked songs</div>';
+                } else {
+                    // Update UI elements
+                    document.getElementById('songListTitle').textContent = 'Bookmarked Songs';
+                    document.getElementById('songListCategoryTitle').textContent = 'Bookmarked Songs';
+                    
+                    // Store the current song list for navigation
+                    appState.currentSongList = appState.bookmarkedSongs;
+                    appState.currentCategory = 'bookmarks';
+                    
+                    // Display bookmarked songs
+                    appState.bookmarkedSongs.forEach((song, index) => {
+                        const songItem = document.createElement('div');
+                        songItem.className = 'song-item';
+                        songItem.innerHTML = `
+                            <div class="song-number">${index + 1}</div>
+                            <div>
+                                <div style="font-weight:600">${song.title || 'Untitled Song'}</div>
+                                <div style="font-size:14px;color:rgba(255,255,255,0.7)">${getCategoryName(song.category)}</div>
+                            </div>
+                        `;
+                        songItem.addEventListener('click', () => {
+                            showSong({
+                                id: song.id,
+                                category: song.category,
+                                letter: song.letter,
+                                title: song.title,
+                                lyrics: song.lyrics
+                            }, index);
+                        });
+                        container.appendChild(songItem);
+                    });
+                }
+                
+                showScreen(screens.songList);
+            });
+
+            // Admin form handlers
+            document.getElementById('saveSongBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                saveSong();
+            });
+            
+            document.getElementById('updateSongBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                updateSong();
+            });
+            
+            document.getElementById('deleteSongBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                deleteSong();
+            });
+            
+            document.getElementById('clearFormBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                clearAdminForm();
+            });
+            
+            // QR code update button
+            document.getElementById('updateQrCodeBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                updateQrCode();
+            });
+            
+            // Add notice button
+            document.getElementById('addNoticeBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                addNotice();
+            });
+            
+            // Update notice button
+            document.getElementById('updateNoticeBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                updateNotice();
+            });
+            
+            // Cancel notice button
+            document.getElementById('cancelNoticeBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                cancelNoticeEdit();
+            });
+            
+            // Save devotion button
+            document.getElementById('saveDevotionBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                saveDevotion();
+            });
+            
+            // Add social media button
+            document.getElementById('addSocialMediaBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                addSocialMedia();
+            });
+            
+            // Update social media button
+            document.getElementById('updateSocialMediaBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                updateSocialMedia();
+            });
+            
+            // Delete social media button
+            document.getElementById('deleteSocialMediaBtn').addEventListener('click', (e) => {
+                e.preventDefault();
+                deleteSocialMedia(document.getElementById('currentSocialMediaId').value);
+            });
+            
+            // Login form handler
+            document.getElementById('loginForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('adminEmail').value;
+                const password = document.getElementById('adminPassword').value;
+                adminLogin(email, password);
+            });
+            
+            // Logout button
+            document.getElementById('logoutBtn').addEventListener('click', () => {
+                adminLogout();
+            });
+            
+            // Image preview for notice image URL
+            document.getElementById('newNoticeImageUrl').addEventListener('input', function() {
+                const url = this.value.trim();
+                const preview = document.getElementById('noticeImagePreview');
+                
+                if (url) {
+                    preview.src = url;
+                    preview.style.display = 'block';
+                } else {
+                    preview.style.display = 'none';
+                }
+            });
+            
+            // Save privacy policy button
+            document.getElementById('savePrivacyBtn').addEventListener('click', () => {
+                savePrivacyPolicy();
+            });
+            
+            // Search button functionality
+            document.getElementById('searchBtn').addEventListener('click', () => {
+                const searchContainer = document.getElementById('searchContainer');
+                if (searchContainer.style.display === 'none') {
+                    searchContainer.style.display = 'flex';
+                    document.getElementById('searchInput').focus();
+                } else {
+                    searchContainer.style.display = 'none';
+                    document.getElementById('searchResultsInfo').style.display = 'none';
+                    loadAllSongs();
+                }
+            });
+            
+            document.getElementById('executeSearch').addEventListener('click', searchSongs);
+            
+            // Allow Enter key to trigger search
+            document.getElementById('searchInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    searchSongs();
+                }
+            });
+            
+            // Check auth state
+            auth.onAuthStateChanged((user) => {
+                if (user) {
+                    appState.isAdmin = true;
+                    // If on admin login screen, redirect to admin panel
+                    if (screens.adminLogin.classList.contains('active')) {
+                        showScreen(screens.admin);
+                        loadAdminSongs();
+                    }
+                } else {
+                    appState.isAdmin = false;
+                }
+            });
+        }
+
+        // Start the app
+        document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+</body>
+</html>
+
+
+
